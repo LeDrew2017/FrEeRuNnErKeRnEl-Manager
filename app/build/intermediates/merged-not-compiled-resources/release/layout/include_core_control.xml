@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="vertical"
+              android:padding="@dimen/padding_medium"
+              android:background="?attr/colorSurfaceVariant">
+
+    <com.google.android.material.switchmaterial.SwitchMaterial
+        android:id="@+id/switch_core_online"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="CPU 0"
+        tools:contentDescription="Toggle CPU core 0 online status"/>
+
+    <TextView
+        android:id="@+id/text_core_freq"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+        android:fontFamily="monospace"
+        tools:text="1200 MHz"/>
+</LinearLayout>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="neon_purple">#D000FF</color>
+    <color name="neon_magenta">#FF00A0</color>
+    <color name="neon_cyan">#00F0FF</color>
+    
+    <color name="glass_overlay_fill">#1AFFFFFF</color> <color name="glass_overlay_stroke">#33FFFFFF</color> <color name="md_theme_dark_primary">@color/neon_purple</color>
+    <color name="md_theme_dark_onPrimary">#FFFFFF</color>
+    <color name="md_theme_dark_primaryContainer">@color/neon_purple</color>
+    <color name="md_theme_dark_onPrimaryContainer">#FFFFFF</color>
+    
+    <color name="md_theme_dark_secondary">@color/neon_cyan</color>
+    <color name="md_theme_dark_onSecondary">#000000</color>
+    <color name="md_theme_dark_secondaryContainer">@color/neon_cyan</color>
+    <color name="md_theme_dark_onSecondaryContainer">#000000</color>
+    
+    <color name="md_theme_dark_background">#000000</color>
+    <color name="md_theme_dark_onBackground">#EAE0E5</color>
+    
+    <color name="md_theme_dark_surface">#121212</color>
+    <color name="md_theme_dark_onSurface">#EAE0E5</color>
+    
+    <color name="md_theme_dark_surfaceVariant">#313131</color>
+    <color name="md_theme_dark_onSurfaceVariant">#CBC4CE</color>
+    
+    <color name="md_theme_dark_outline">@color/glass_overlay_stroke</color>
+    
+    <color name="md_theme_dark_error">#FFB4AB</color>
+    <color name="md_theme_dark_onError">#690005</color>
+</resources>

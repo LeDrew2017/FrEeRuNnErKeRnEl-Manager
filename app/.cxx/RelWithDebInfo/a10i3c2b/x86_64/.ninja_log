@@ -1,0 +1,5 @@
+# ninja log v5
+0	44	1764630046185330003	CMakeFiles/kernelsu.dir/legacy.cc.o	36ee0ac30bacb6c2
+0	60	1764630046201329958	CMakeFiles/kernelsu.dir/ksu.cc.o	488b19172f6c7f8b
+0	66	1764630046206280777	CMakeFiles/kernelsu.dir/jni.cc.o	2ba59414ef7e13f5
+66	77	1764630046219677684	/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/build/intermediates/cxx/RelWithDebInfo/a10i3c2b/obj/x86_64/libkernelsu.so	7132b47171815876

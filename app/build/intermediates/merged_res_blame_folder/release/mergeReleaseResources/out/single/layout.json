@@ -1,0 +1,126 @@
+[
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/include_profile_slider.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/include_profile_slider.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/dialog_reboot_options.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/dialog_reboot_options.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_app_profile.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_app_profile.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_root_management.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_root_management.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/list_item_task.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/list_item_task.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_root_profile.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_root_profile.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_dashboard.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_dashboard.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_root_app_list.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_root_app_list.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/item_profile_selection.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/item_profile_selection.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/include_core_control.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/include_core_control.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_susfs_config.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_susfs_config.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_gpu.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_gpu.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/item_root_app.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/item_root_app.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_cpu.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_cpu.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_profile_manager.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_profile_manager.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_edit_profile.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_edit_profile.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/include_voltage_slider.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/include_voltage_slider.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_profile_editor.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_profile_editor.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_settings.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_settings.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/item_profile.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/item_profile.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/item_backup_file.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/item_backup_file.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/dialog_loading.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/dialog_loading.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/dialog_title_centered.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/dialog_title_centered.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_module_list.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_module_list.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_memory.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_memory.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/item_module.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/item_module.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/activity_main.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/dialog_module_flash.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/dialog_module_flash.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_task_manager.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_task_manager.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_log_viewer.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_log_viewer.xml"
+    },
+    {
+        "merged": "com.freerunner.kernelmanager.app-mergeReleaseResources-41:/layout/fragment_thermal.xml",
+        "source": "com.freerunner.kernelmanager.app-main-44:/layout/fragment_thermal.xml"
+    }
+]

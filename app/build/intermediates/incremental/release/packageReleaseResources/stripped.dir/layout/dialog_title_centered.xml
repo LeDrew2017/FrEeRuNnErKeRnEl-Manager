@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/dialog_title_text"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:text="⚠️ Warning ⚠️"
+    android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
+    android:textColor="?attr/colorOnSurface"
+    android:gravity="center"
+    android:textAlignment="center" />

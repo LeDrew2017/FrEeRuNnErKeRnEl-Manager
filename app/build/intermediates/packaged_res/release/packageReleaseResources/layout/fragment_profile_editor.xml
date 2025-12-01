@@ -1,0 +1,467 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              xmlns:tools="http://schemas.android.com/tools"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical"
+              android:fitsSystemWindows="true"
+              tools:context=".fragments.ProfileEditorFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar_profile_editor"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:menu="@menu/profile_editor_menu"
+        tools:title="Edit Profile" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/padding_medium">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPrimeCluster"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_margin="@dimen/margin_medium">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/padding_large">
+
+                    <TextView
+                        android:id="@+id/label_prime_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/prime_cluster"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"/>
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/layout_gov_prime"
+                        style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/margin_medium"
+                        android:hint="@string/governor"
+                        app:layout_constraintTop_toBottomOf="@id/label_prime_title"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+
+                        <AutoCompleteTextView
+                            android:id="@+id/profile_spinner_gov_prime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:contentDescription="@string/cd_prime_governor_selector"
+                            android:inputType="none"/>
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/layout_max_freq_prime"
+                            style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/margin_medium"
+                            android:layout_marginEnd="@dimen/margin_small"
+                            android:hint="@string/max_frequency_short"
+                            app:layout_constraintTop_toBottomOf="@id/layout_gov_prime"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toStartOf="@id/layout_min_freq_prime">
+
+                            <AutoCompleteTextView
+                                android:id="@+id/profile_spinner_max_freq_prime"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none"/>
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/layout_min_freq_prime"
+                                style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/margin_medium"
+                                android:layout_marginStart="@dimen/margin_small"
+                                android:hint="@string/min_frequency_short"
+                                app:layout_constraintTop_toBottomOf="@id/layout_gov_prime"
+                                app:layout_constraintStart_toEndOf="@id/layout_max_freq_prime"
+                                app:layout_constraintEnd_toEndOf="parent">
+
+                                <AutoCompleteTextView
+                                    android:id="@+id/profile_spinner_min_freq_prime"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:inputType="none"/>
+                                </com.google.android.material.textfield.TextInputLayout>
+
+                            </androidx.constraintlayout.widget.ConstraintLayout>
+                        </com.google.android.material.card.MaterialCardView>
+
+                        <com.google.android.material.card.MaterialCardView
+                            android:id="@+id/cardBigCluster"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/margin_medium">
+
+                            <androidx.constraintlayout.widget.ConstraintLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:padding="@dimen/padding_large">
+
+                                <TextView
+                                    android:id="@+id/label_big_title"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/big_cluster"
+                                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                    app:layout_constraintTop_toTopOf="parent"
+                                    app:layout_constraintStart_toStartOf="parent"/>
+
+                                <com.google.android.material.textfield.TextInputLayout
+                                    android:id="@+id/layout_gov_big"
+                                    style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="@dimen/margin_medium"
+                                    android:hint="@string/governor"
+                                    app:layout_constraintTop_toBottomOf="@id/label_big_title"
+                                    app:layout_constraintStart_toStartOf="parent"
+                                    app:layout_constraintEnd_toEndOf="parent">
+
+                                    <AutoCompleteTextView
+                                        android:id="@+id/profile_spinner_gov_big"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:contentDescription="@string/cd_big_governor_selector"
+                                        android:inputType="none"/>
+                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        android:id="@+id/layout_max_freq_big"
+                                        style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                        android:layout_width="0dp"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="@dimen/margin_medium"
+                                        android:layout_marginEnd="@dimen/margin_small"
+                                        android:hint="@string/max_frequency_short"
+                                        app:layout_constraintTop_toBottomOf="@id/layout_gov_big"
+                                        app:layout_constraintStart_toStartOf="parent"
+                                        app:layout_constraintEnd_toStartOf="@id/layout_min_freq_big">
+
+                                        <AutoCompleteTextView
+                                            android:id="@+id/profile_spinner_max_freq_big"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:inputType="none"/>
+                                        </com.google.android.material.textfield.TextInputLayout>
+
+                                        <com.google.android.material.textfield.TextInputLayout
+                                            android:id="@+id/layout_min_freq_big"
+                                            style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                            android:layout_width="0dp"
+                                            android:layout_height="wrap_content"
+                                            android:layout_marginTop="@dimen/margin_medium"
+                                            android:layout_marginStart="@dimen/margin_small"
+                                            android:hint="@string/min_frequency_short"
+                                            app:layout_constraintTop_toBottomOf="@id/layout_gov_big"
+                                            app:layout_constraintStart_toEndOf="@id/layout_max_freq_big"
+                                            app:layout_constraintEnd_toEndOf="parent">
+
+                                            <AutoCompleteTextView
+                                                android:id="@+id/profile_spinner_min_freq_big"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:inputType="none"/>
+                                            </com.google.android.material.textfield.TextInputLayout>
+
+                                        </androidx.constraintlayout.widget.ConstraintLayout>
+                                    </com.google.android.material.card.MaterialCardView>
+
+                                    <com.google.android.material.card.MaterialCardView
+                                        android:id="@+id/cardLittleCluster"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_margin="@dimen/margin_medium">
+
+                                        <androidx.constraintlayout.widget.ConstraintLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:padding="@dimen/padding_large">
+
+                                            <TextView
+                                                android:id="@+id/label_little_title"
+                                                android:layout_width="wrap_content"
+                                                android:layout_height="wrap_content"
+                                                android:text="@string/little_cluster"
+                                                android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                                app:layout_constraintTop_toTopOf="parent"
+                                                app:layout_constraintStart_toStartOf="parent"/>
+
+                                            <com.google.android.material.textfield.TextInputLayout
+                                                android:id="@+id/layout_gov_little"
+                                                style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:layout_marginTop="@dimen/margin_medium"
+                                                android:hint="@string/governor"
+                                                app:layout_constraintTop_toBottomOf="@id/label_little_title"
+                                                app:layout_constraintStart_toStartOf="parent"
+                                                app:layout_constraintEnd_toEndOf="parent">
+
+                                                <AutoCompleteTextView
+                                                    android:id="@+id/profile_spinner_gov_little"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:contentDescription="@string/cd_little_governor_selector"
+                                                    android:inputType="none"/>
+                                                </com.google.android.material.textfield.TextInputLayout>
+
+                                                <com.google.android.material.textfield.TextInputLayout
+                                                    android:id="@+id/layout_max_freq_little"
+                                                    style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                    android:layout_width="0dp"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_marginTop="@dimen/margin_medium"
+                                                    android:layout_marginEnd="@dimen/margin_small"
+                                                    android:hint="@string/max_frequency_short"
+                                                    app:layout_constraintTop_toBottomOf="@id/layout_gov_little"
+                                                    app:layout_constraintStart_toStartOf="parent"
+                                                    app:layout_constraintEnd_toStartOf="@id/layout_min_freq_little">
+
+                                                    <AutoCompleteTextView
+                                                        android:id="@+id/profile_spinner_max_freq_little"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:inputType="none"/>
+                                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                                    <com.google.android.material.textfield.TextInputLayout
+                                                        android:id="@+id/layout_min_freq_little"
+                                                        style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                        android:layout_width="0dp"
+                                                        android:layout_height="wrap_content"
+                                                        android:layout_marginTop="@dimen/margin_medium"
+                                                        android:layout_marginStart="@dimen/margin_small"
+                                                        android:hint="@string/min_frequency_short"
+                                                        app:layout_constraintTop_toBottomOf="@id/layout_gov_little"
+                                                        app:layout_constraintStart_toEndOf="@id/layout_max_freq_little"
+                                                        app:layout_constraintEnd_toEndOf="parent">
+
+                                                        <AutoCompleteTextView
+                                                            android:id="@+id/profile_spinner_min_freq_little"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:inputType="none"/>
+                                                        </com.google.android.material.textfield.TextInputLayout>
+
+                                                    </androidx.constraintlayout.widget.ConstraintLayout>
+                                                </com.google.android.material.card.MaterialCardView>
+
+                                                <com.google.android.material.card.MaterialCardView
+                                                    android:id="@+id/cardVoltageMargin"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:layout_margin="@dimen/margin_medium">
+
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:orientation="vertical"
+                                                        android:padding="@dimen/padding_large">
+
+                                                        <TextView
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"
+                                                            android:text="Voltage Margin Controls"
+                                                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                                                            android:layout_marginBottom="@dimen/margin_medium"/>
+
+                                                        <com.google.android.material.textfield.TextInputLayout
+                                                            android:id="@+id/layout_voltage_parameter"
+                                                            style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:hint="Select Voltage Parameter">
+
+                                                            <AutoCompleteTextView
+                                                                android:id="@+id/spinner_voltage_parameter"
+                                                                android:layout_width="match_parent"
+                                                                android:layout_height="wrap_content"
+                                                                android:inputType="none"/>
+                                                            </com.google.android.material.textfield.TextInputLayout>
+
+                                                            <LinearLayout
+                                                                android:id="@+id/layout_voltage_slider_container"
+                                                                android:layout_width="match_parent"
+                                                                android:layout_height="wrap_content"
+                                                                android:orientation="vertical"
+                                                                android:visibility="gone"
+                                                                android:layout_marginTop="@dimen/margin_medium"
+                                                                tools:visibility="visible">
+
+                                                                <include
+                                                                    android:id="@+id/voltage_slider_dynamic"
+                                                                    layout="@layout/include_voltage_slider" />
+
+                                                                </LinearLayout>
+
+                                                            </LinearLayout>
+                                                        </com.google.android.material.card.MaterialCardView>
+
+                                                        <com.google.android.material.card.MaterialCardView
+                                                            android:id="@+id/cardGpuControls"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:layout_margin="@dimen/margin_medium">
+
+                                                            <LinearLayout
+                                                                android:layout_width="match_parent"
+                                                                android:layout_height="wrap_content"
+                                                                android:orientation="vertical"
+                                                                android:padding="@dimen/padding_large">
+
+                                                                <TextView
+                                                                    android:layout_width="wrap_content"
+                                                                    android:layout_height="wrap_content"
+                                                                    android:text="@string/gpu_controls"
+                                                                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+
+                                                                <com.google.android.material.textfield.TextInputLayout
+                                                                    android:id="@+id/layoutGpuGovernor"
+                                                                    style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                                    android:layout_width="match_parent"
+                                                                    android:layout_height="wrap_content"
+                                                                    android:layout_marginTop="@dimen/margin_medium"
+                                                                    android:hint="@string/governor">
+
+                                                                    <AutoCompleteTextView
+                                                                        android:id="@+id/profile_spinnerGpuGovernor"
+                                                                        android:layout_width="match_parent"
+                                                                        android:layout_height="wrap_content"
+                                                                        android:contentDescription="@string/cd_gpu_governor_selector"
+                                                                        android:inputType="none"/>
+                                                                    </com.google.android.material.textfield.TextInputLayout>
+
+                                                                </LinearLayout>
+                                                            </com.google.android.material.card.MaterialCardView>
+
+                                                            <com.google.android.material.card.MaterialCardView
+                                                                android:id="@+id/cardTcpControl"
+                                                                android:layout_width="match_parent"
+                                                                android:layout_height="wrap_content"
+                                                                android:layout_margin="@dimen/margin_medium">
+
+                                                                <LinearLayout
+                                                                    android:layout_width="match_parent"
+                                                                    android:layout_height="wrap_content"
+                                                                    android:orientation="vertical"
+                                                                    android:padding="@dimen/padding_large">
+
+                                                                    <TextView
+                                                                        android:layout_width="wrap_content"
+                                                                        android:layout_height="wrap_content"
+                                                                        android:text="@string/tcp_congestion_title"
+                                                                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+
+                                                                    <com.google.android.material.textfield.TextInputLayout
+                                                                        android:id="@+id/layout_tcp_congestion"
+                                                                        style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                                        android:layout_width="match_parent"
+                                                                        android:layout_height="wrap_content"
+                                                                        android:layout_marginTop="@dimen/margin_medium"
+                                                                        android:hint="@string/tcp_congestion_algorithm">
+
+                                                                        <AutoCompleteTextView
+                                                                            android:id="@+id/profile_spinner_tcp_congestion"
+                                                                            android:layout_width="match_parent"
+                                                                            android:layout_height="wrap_content"
+                                                                            android:contentDescription="@string/cd_tcp_congestion_selector"
+                                                                            android:inputType="none"/>
+                                                                        </com.google.android.material.textfield.TextInputLayout>
+                                                                    </LinearLayout>
+                                                                </com.google.android.material.card.MaterialCardView>
+
+                                                                <com.google.android.material.card.MaterialCardView
+                                                                    android:id="@+id/cardIoScheduler"
+                                                                    android:layout_width="match_parent"
+                                                                    android:layout_height="wrap_content"
+                                                                    android:layout_margin="@dimen/margin_medium">
+                                                                    <LinearLayout
+                                                                        android:layout_width="match_parent"
+                                                                        android:layout_height="wrap_content"
+                                                                        android:orientation="vertical"
+                                                                        android:padding="@dimen/padding_large">
+                                                                        <TextView
+                                                                            android:layout_width="wrap_content"
+                                                                            android:layout_height="wrap_content"
+                                                                            android:text="@string/io_scheduler_title"
+                                                                            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+                                                                        <com.google.android.material.textfield.TextInputLayout
+                                                                            style="@style/Widget.Material3.TextInputLayout.FilledBox.ExposedDropdownMenu"
+                                                                            android:layout_width="match_parent"
+                                                                            android:layout_height="wrap_content"
+                                                                            android:layout_marginTop="@dimen/margin_medium"
+                                                                            android:hint="@string/io_scheduler_hint">
+                                                                            <AutoCompleteTextView
+                                                                                android:id="@+id/profile_spinnerIoScheduler"
+                                                                                android:layout_width="match_parent"
+                                                                                android:layout_height="wrap_content"
+                                                                                android:contentDescription="@string/cd_io_scheduler_selector"
+                                                                                android:inputType="none"/>
+                                                                            </com.google.android.material.textfield.TextInputLayout>
+                                                                            <com.google.android.material.textfield.TextInputLayout
+                                                                                android:layout_width="match_parent"
+                                                                                android:layout_height="wrap_content"
+                                                                                android:hint="@string/read_ahead_kb"
+                                                                                android:layout_marginTop="@dimen/margin_medium">
+                                                                                <com.google.android.material.textfield.TextInputEditText
+                                                                                    android:id="@+id/profile_editIoReadAhead"
+                                                                                    android:layout_width="match_parent"
+                                                                                    android:layout_height="wrap_content"
+                                                                                    android:contentDescription="@string/cd_io_readahead_edit"
+                                                                                    android:inputType="number"
+                                                                                    tools:text="128"/>
+                                                                                </com.google.android.material.textfield.TextInputLayout>
+                                                                            </LinearLayout>
+                                                                        </com.google.android.material.card.MaterialCardView>
+
+                                                                        <com.google.android.material.card.MaterialCardView
+                                                                            android:id="@+id/cardVmAdvanced"
+                                                                            android:layout_width="match_parent"
+                                                                            android:layout_height="wrap_content"
+                                                                            android:layout_margin="@dimen/margin_medium">
+                                                                            <LinearLayout
+                                                                                android:layout_width="match_parent"
+                                                                                android:layout_height="wrap_content"
+                                                                                android:orientation="vertical"
+                                                                                android:padding="@dimen/padding_large">
+
+                                                                                <TextView
+                                                                                    android:layout_width="wrap_content"
+                                                                                    android:layout_height="wrap_content"
+                                                                                    android:text="@string/advanced_vm_parameters"
+                                                                                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"/>
+
+                                                                                <include android:id="@+id/profile_slider_swappiness" layout="@layout/include_profile_slider" />
+                                                                                <include android:id="@+id/profile_slider_dirty_ratio" layout="@layout/include_profile_slider" />
+                                                                                <include android:id="@+id/profile_slider_dirty_bg_ratio" layout="@layout/include_profile_slider" />
+                                                                                <include android:id="@+id/profile_slider_vfs_cache" layout="@layout/include_profile_slider" />
+
+                                                                            </LinearLayout>
+                                                                        </com.google.android.material.card.MaterialCardView>
+
+                                                                    </LinearLayout>
+                                                                </androidx.core.widget.NestedScrollView>
+
+                                                            </LinearLayout>

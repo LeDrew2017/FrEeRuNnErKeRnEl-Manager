@@ -1,0 +1,5 @@
+ninja: Entering directory `/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a'
+[1/4] Building CXX object CMakeFiles/kernelsu.dir/legacy.cc.o
+[2/4] Building CXX object CMakeFiles/kernelsu.dir/ksu.cc.o
+[3/4] Building CXX object CMakeFiles/kernelsu.dir/jni.cc.o
+[4/4] Linking CXX shared library /home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/build/intermediates/cxx/RelWithDebInfo/a10i3c2b/obj/armeabi-v7a/libkernelsu.so

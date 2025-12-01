@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/ic_dashboard"
+        android:title="@string/nav_dashboard_title" />
+
+    <item
+        android:id="@+id/nav_cpu"
+        android:icon="@drawable/ic_cpu"
+        android:title="@string/nav_cpu_title" />
+
+    <item
+        android:id="@+id/nav_gpu"
+        android:icon="@drawable/ic_gpu"
+        android:title="@string/nav_gpu_title" />
+
+    <item
+        android:id="@+id/nav_memory"
+        android:icon="@drawable/ic_memory"
+        android:title="@string/nav_memory_title" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="@string/nav_settings_title" />
+
+    </menu>

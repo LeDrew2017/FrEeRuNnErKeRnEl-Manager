@@ -1,0 +1,328 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.freerunner.kernelmanager"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-permission
+11-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:5:5-6:51
+12        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+12-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:5:22-78
+13        android:maxSdkVersion="32" />
+13-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:6:22-48
+14    <uses-permission
+14-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:7:5-8:51
+15        android:name="android.permission.READ_EXTERNAL_STORAGE"
+15-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:7:22-77
+16        android:maxSdkVersion="32" />
+16-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:8:22-48
+17    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+17-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:9:5-10:53
+17-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:9:22-79
+18    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+18-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:11:5-81
+18-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:11:22-78
+19    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+19-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:12:5-77
+19-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:12:22-74
+20    <uses-permission android:name="android.permission.REBOOT" />
+20-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:13:5-65
+20-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:13:22-62
+21    <uses-permission android:name="android.permission.WAKE_LOCK" />
+21-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:14:5-68
+21-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:14:22-65
+22    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+22-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:15:5-77
+22-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:15:22-74
+23    <uses-permission android:name="android.permission.INTERNET" />
+23-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:16:5-67
+23-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:16:22-64
+24    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+24-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:17:5-79
+24-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:17:22-76
+25    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+25-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:18:5-89
+25-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:18:22-86
+26    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
+26-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:20:5-22:47
+26-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:21:9-62
+27    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+27-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:24:5-25:66
+27-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:24:22-74
+28
+29    <queries>
+29-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:9:5-19:15
+30
+31        <!-- Query Camera Packages -->
+32        <intent>
+32-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:12:9-14:18
+33            <action android:name="android.media.action.IMAGE_CAPTURE" />
+33-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:13:13-73
+33-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:13:21-70
+34        </intent>
+35        <!-- Query Open Document -->
+36        <intent>
+36-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:16:9-18:18
+37            <action android:name="android.intent.action.OPEN_DOCUMENT_TREE" />
+37-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:17:13-79
+37-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:17:21-76
+38        </intent>
+39    </queries>
+40
+41    <permission
+41-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:22:5-24:47
+42        android:name="com.freerunner.kernelmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+42-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:23:9-81
+43        android:protectionLevel="signature" />
+43-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:24:9-44
+44
+45    <uses-permission android:name="com.freerunner.kernelmanager.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+45-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:26:5-97
+45-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:26:22-94
+46
+47    <application
+47-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:27:5-101:31
+48        android:name="com.freerunner.kernelmanager.KernelManagerApp"
+48-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:28:9-41
+49        android:allowBackup="true"
+49-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:29:9-35
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.13.1] /home/jay/.gradle/caches/8.13/transforms/8db07d9e0f93d137092148aac94cdc50/transformed/core-1.13.1/AndroidManifest.xml:28:18-86
+51        android:dataExtractionRules="@xml/data_extraction_rules"
+51-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:30:9-65
+52        android:extractNativeLibs="false"
+53        android:fullBackupContent="@xml/backup_rules"
+53-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:31:9-54
+54        android:icon="@mipmap/ic_launcher"
+54-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:32:9-43
+55        android:label="@string/app_name"
+55-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:33:9-41
+56        android:requestLegacyExternalStorage="true"
+56-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:37:9-52
+57        android:roundIcon="@mipmap/ic_launcher_round"
+57-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:34:9-54
+58        android:supportsRtl="true"
+58-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:35:9-35
+59        android:theme="@style/Theme.KernelManager"
+59-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:36:9-51
+60        android:usesCleartextTraffic="false" >
+60-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:38:9-45
+61        <activity
+61-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:41:9-50:20
+62            android:name="com.freerunner.kernelmanager.MainActivity"
+62-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:42:13-41
+63            android:exported="true"
+63-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:43:13-36
+64            android:screenOrientation="portrait"
+64-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:44:13-49
+65            android:windowSoftInputMode="adjustPan" >
+65-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:45:13-52
+66            <intent-filter>
+66-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:46:13-49:29
+67                <action android:name="android.intent.action.MAIN" />
+67-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:47:17-69
+67-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:47:25-66
+68
+69                <category android:name="android.intent.category.LAUNCHER" />
+69-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:48:17-77
+69-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:48:27-74
+70            </intent-filter>
+71        </activity>
+72        <activity
+72-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:52:9-56:39
+73            android:name="com.freerunner.kernelmanager.WebUIActivity"
+73-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:53:13-42
+74            android:exported="false"
+74-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:56:13-37
+75            android:screenOrientation="portrait"
+75-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:54:13-49
+76            android:theme="@style/Theme.KernelManager" />
+76-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:55:13-55
+77
+78        <receiver
+78-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:58:9-69:20
+79            android:name="com.freerunner.kernelmanager.receivers.BootReceiver"
+79-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:59:13-51
+80            android:enabled="true"
+80-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:60:13-35
+81            android:exported="true"
+81-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:61:13-36
+82            android:permission="android.permission.RECEIVE_BOOT_COMPLETED" >
+82-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:62:13-75
+83            <intent-filter android:priority="999" >
+83-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:63:13-68:29
+83-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:63:28-50
+84                <action android:name="android.intent.action.BOOT_COMPLETED" />
+84-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:64:17-79
+84-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:64:25-76
+85                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+85-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:65:17-82
+85-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:65:25-79
+86                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+86-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:66:17-86
+86-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:66:25-83
+87                <action android:name="android.intent.action.REBOOT" />
+87-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:67:17-71
+87-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:67:25-68
+88            </intent-filter>
+89        </receiver>
+90
+91        <service
+91-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:71:9-79:23
+92            android:name="com.freerunner.kernelmanager.services.BootService"
+92-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:72:13-49
+93            android:enabled="true"
+93-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:73:13-35
+94            android:exported="false"
+94-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:74:13-37
+95            android:foregroundServiceType="specialUse" >
+95-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:75:13-55
+96            <property
+96-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:76:13-78:95
+97                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+97-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:77:17-76
+98                android:value="Boot service for applying kernel settings on device startup" />
+98-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:78:17-92
+99        </service>
+100        <service
+100-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:81:13-89:27
+101            android:name="com.freerunner.kernelmanager.services.BatteryMonitorService"
+101-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:82:17-63
+102            android:enabled="true"
+102-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:83:17-39
+103            android:exported="false"
+103-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:84:17-41
+104            android:foregroundServiceType="specialUse" >
+104-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:85:17-59
+105            <property
+105-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:76:13-78:95
+106                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+106-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:77:17-76
+107                android:value="Persistent battery monitor for status bar notification" />
+107-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:78:17-92
+108        </service>
+109
+110        <provider
+110-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:91:17-99:32
+111            android:name="androidx.core.content.FileProvider"
+111-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:92:21-70
+112            android:authorities="com.freerunner.kernelmanager.fileprovider"
+112-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:93:21-84
+113            android:exported="false"
+113-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:94:21-45
+114            android:grantUriPermissions="true" >
+114-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:95:21-55
+115            <meta-data
+115-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:96:21-98:62
+116                android:name="android.support.FILE_PROVIDER_PATHS"
+116-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:97:25-75
+117                android:resource="@xml/file_paths" />
+117-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:98:25-59
+118        </provider>
+119
+120        <activity
+120-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:22:9-25:68
+121            android:name="com.github.dhaval2404.imagepicker.ImagePickerActivity"
+121-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:23:13-81
+122            android:screenOrientation="unspecified"
+122-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:24:13-52
+123            android:theme="@style/Theme.Transparent.ImagePicker" />
+123-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:25:13-65
+124        <activity
+124-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:26:9-29:72
+125            android:name="com.yalantis.ucrop.UCropActivity"
+125-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:27:13-60
+126            android:screenOrientation="portrait"
+126-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:28:13-49
+127            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+127-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:29:13-69
+128
+129        <provider
+129-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:31:9-39:20
+130            android:name="com.github.dhaval2404.imagepicker.ImagePickerFileProvider"
+130-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:32:13-85
+131            android:authorities="com.freerunner.kernelmanager.imagepicker.provider"
+131-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:33:13-72
+132            android:exported="false"
+132-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:34:13-37
+133            android:grantUriPermissions="true" >
+133-->[com.github.dhaval2404:imagepicker:2.1] /home/jay/.gradle/caches/8.13/transforms/1f9a2c19e7403db346da6bb00bf7fea7/transformed/jetified-imagepicker-2.1/AndroidManifest.xml:35:13-47
+134            <meta-data
+134-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:96:21-98:62
+135                android:name="android.support.FILE_PROVIDER_PATHS"
+135-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:97:25-75
+136                android:resource="@xml/image_picker_provider_paths" />
+136-->/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/AndroidManifest.xml:98:25-59
+137        </provider>
+138        <provider
+138-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+139            android:name="androidx.startup.InitializationProvider"
+139-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:25:13-67
+140            android:authorities="com.freerunner.kernelmanager.androidx-startup"
+140-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:26:13-68
+141            android:exported="false" >
+141-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:27:13-37
+142            <meta-data
+142-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+143                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+143-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:30:17-75
+144                android:value="androidx.startup" />
+144-->[androidx.emoji2:emoji2:1.3.0] /home/jay/.gradle/caches/8.13/transforms/79dbcf49f4813ba269375b05396766c3/transformed/jetified-emoji2-1.3.0/AndroidManifest.xml:31:17-49
+145            <meta-data
+145-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/jay/.gradle/caches/8.13/transforms/0427c0703c7d471ed9c0741c5c64c875/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:29:13-31:52
+146                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+146-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/jay/.gradle/caches/8.13/transforms/0427c0703c7d471ed9c0741c5c64c875/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:30:17-78
+147                android:value="androidx.startup" />
+147-->[androidx.lifecycle:lifecycle-process:2.6.2] /home/jay/.gradle/caches/8.13/transforms/0427c0703c7d471ed9c0741c5c64c875/transformed/jetified-lifecycle-process-2.6.2/AndroidManifest.xml:31:17-49
+148            <meta-data
+148-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+149                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+149-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+150                android:value="androidx.startup" />
+150-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+151        </provider>
+152
+153        <receiver
+153-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+154            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+154-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+155            android:directBootAware="false"
+155-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+156            android:enabled="true"
+156-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+157            android:exported="true"
+157-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+158            android:permission="android.permission.DUMP" >
+158-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+159            <intent-filter>
+159-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+160                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+160-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+160-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+161            </intent-filter>
+162            <intent-filter>
+162-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+163                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+163-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+163-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+164            </intent-filter>
+165            <intent-filter>
+165-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+166                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+166-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+166-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+167            </intent-filter>
+168            <intent-filter>
+168-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+169                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+169-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+169-->[androidx.profileinstaller:profileinstaller:1.4.0] /home/jay/.gradle/caches/8.13/transforms/9dc1a1a028510025109e0516e6b24fa3/transformed/jetified-profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+170            </intent-filter>
+171        </receiver>
+172    </application>
+173
+174</manifest>
