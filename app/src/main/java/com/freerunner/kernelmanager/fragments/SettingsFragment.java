@@ -364,6 +364,10 @@ public class SettingsFragment extends Fragment implements BackupAdapter.OnBackup
         binding.buttonExportConfig.setOnClickListener(v -> exportFullConfig());
         binding.buttonImportConfig.setOnClickListener(v -> mOpenFileLauncher.launch(new String[]{"application/json", "text/plain"}));
         binding.buttonRestoreDefaults.setOnClickListener(v -> confirmRestoreDefaults());
+        binding.buttonRestoreDefaults.setOnLongClickListener(v -> {
+            performUninstall();
+            return true;
+        });
         binding.buttonRebootOptions.setOnClickListener(v -> showRebootDialog());
         binding.buttonViewThermal.setOnClickListener(v -> navigateToThermalFragment());
         binding.buttonTaskManager.setOnClickListener(v -> navigateToTaskManagerFragment());
@@ -973,22 +977,25 @@ public class SettingsFragment extends Fragment implements BackupAdapter.OnBackup
     private void onZipFileSelectedToFlash(Uri uri) {
         if (uri == null) return;
         if (getContext() == null) return;
-        if (com.freerunner.kernelmanager.utils.KsuSystem.isSusfsSupported(getContext())) {
-            new AlertDialog.Builder(getContext())
-                    .setTitle(R.string.toast_flash_zip_q)
-                    .setMessage("Do you want to inject KPM support into this kernel?")
-                    .setPositiveButton("Yes, Inject KPM", (d, w) -> flashZipWithKpm(uri))
-                    .setNegativeButton("No, Standard Flash", (d, w) -> flashZipStandard(uri))
-                    .setNeutralButton(R.string.dialog_cancel, null)
-                    .show();
+
+        boolean isKsuSupported = com.freerunner.kernelmanager.utils.KsuSystem.isSusfsSupported(getContext())
+                || mRootUtils.fileExists("/data/adb/ksu/bin/ksud");
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(getContext())
+                .setTitle(R.string.toast_flash_zip_q)
+                .setMessage("Choose installation method:");
+
+        if (isKsuSupported) {
+            builder.setPositiveButton("Direct Install (KSU)", (d, w) -> performDirectInstall(uri));
+            builder.setNeutralButton("Inject KPM (Recovery)", (d, w) -> flashZipWithKpm(uri));
+            builder.setNegativeButton("Standard Flash (Recovery)", (d, w) -> flashZipStandard(uri));
         } else {
-            new AlertDialog.Builder(getContext())
-                    .setTitle(R.string.toast_flash_zip_q)
-                    .setMessage(R.string.toast_flash_zip_message)
-                    .setPositiveButton(R.string.toast_flash_zip_button, (d, w) -> flashZipStandard(uri))
-                    .setNegativeButton(R.string.dialog_cancel, null)
-                    .show();
+            builder.setMessage(R.string.toast_flash_zip_message);
+            builder.setPositiveButton(R.string.toast_flash_zip_button, (d, w) -> flashZipStandard(uri));
+            builder.setNegativeButton(R.string.dialog_cancel, null);
         }
+
+        builder.show();
     }
 
     private void flashZipStandard(Uri uri) {
@@ -1520,6 +1527,62 @@ public class SettingsFragment extends Fragment implements BackupAdapter.OnBackup
                 .commit();
     }
 }
+
+    private void performDirectInstall(Uri uri) {
+        showProgress("Performing Direct Install...");
+        mExecutor.submit(() -> {
+            String zipPath = copyUriToCache(uri, "zip");
+            if (zipPath == null) { hideProgress(); return; }
+
+            String installPath = "/data/local/tmp/update.zip";
+            mRootUtils.executeCommand("cp \"" + zipPath + "\" " + installPath);
+            mRootUtils.executeCommand("chmod 644 " + installPath);
+
+            new File(zipPath).delete();
+            String cmd = "/data/adb/ksu/bin/ksud install \"" + installPath + "\"";
+            String output = mRootUtils.executeCommand(cmd);
+
+            hideProgress();
+
+            mHandler.post(() -> {
+                if (output.contains("Success") || output.contains("done")) {
+                    new AlertDialog.Builder(requireContext())
+                        .setTitle("Install Successful")
+                        .setMessage("The update has been installed to the active boot slot.\n\n" + output)
+                        .setPositiveButton("Reboot", (d,w) -> mRootUtils.executeCommand("reboot"))
+                        .setNegativeButton("Close", null)
+                        .show();
+                } else {
+                    new AlertDialog.Builder(requireContext())
+                        .setTitle("Install Failed")
+                        .setMessage("Output:\n" + output)
+                        .setPositiveButton("Close", null)
+                        .show();
+                }
+            });
+        });
+    }
+
+    private void performUninstall() {
+        new AlertDialog.Builder(requireContext())
+            .setTitle("Uninstall Root?")
+            .setMessage("This will restore the stock boot image and remove root access. The device will reboot automatically.")
+            .setPositiveButton("Uninstall", (d, w) -> {
+                showProgress("Uninstalling...");
+                mExecutor.submit(() -> {
+                    String cmd = "/data/adb/ksu/bin/ksud install --uninstall";
+                    String result = mRootUtils.executeCommand(cmd);
+
+                    hideProgress();
+                    mHandler.post(() -> {
+                        Toast.makeText(getContext(), "Uninstall command executed. Rebooting...", Toast.LENGTH_LONG).show();
+                        new Handler().postDelayed(() -> mRootUtils.executeCommand("reboot"), 2000);
+                    });
+                });
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
+    }
 
     private boolean writeAndVerify_Special(String path, String value) {
         if (value == null || value.isEmpty()) {

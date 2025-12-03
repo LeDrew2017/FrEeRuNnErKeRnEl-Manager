@@ -99,14 +99,7 @@ public class ModuleFlashDialog extends BottomSheetDialog {
 
             @Override
             public void onComplete(int exitCode) {
-                mHandler.post(() -> {
-                    appendLog("------------------------------------------------");
-                    if (exitCode == 0) {
-                        appendLog("Success! Operation completed.");
-                    } else {
-                        appendLog("Failed! Exit Code: " + exitCode);
-                    }
-                });
+                finishOperation(exitCode);
             }
         });
     }
@@ -118,6 +111,7 @@ public class ModuleFlashDialog extends BottomSheetDialog {
         appendLog("Executing: " + mActionScriptPath);
         appendLog("------------------------------------------------");
         String command = shellBinary + " sh \"" + mActionScriptPath + "\"";
+
         RootUtils.getInstance().executeCommandLive(command, new RootUtils.LiveCallback() {
             @Override
             public void onLine(String line) {
@@ -126,14 +120,7 @@ public class ModuleFlashDialog extends BottomSheetDialog {
 
             @Override
             public void onComplete(int exitCode) {
-                mHandler.post(() -> {
-                    appendLog("------------------------------------------------");
-                    if (exitCode == 0) {
-                        appendLog("Script finished successfully.");
-                    } else {
-                        appendLog("Script finished. Exit Code: " + exitCode);
-                    }
-                });
+                finishOperation(exitCode);
             }
         });
     }
@@ -166,16 +153,20 @@ public class ModuleFlashDialog extends BottomSheetDialog {
 
             @Override
             public void onComplete(int exitCode) {
-                mHandler.post(() -> {
-                    appendLog("------------------------------------------------");
-                    if (exitCode == 0) {
-                        appendLog("Done! Reboot to apply changes.");
-                        if (mBtnReboot != null) mBtnReboot.setEnabled(true);
-                    } else {
-                        appendLog("Installation Failed! (Exit Code: " + exitCode + ")");
-                    }
-                    tempFile.delete();
-                });
+                finishOperation(exitCode);
+                if (tempFile.exists()) tempFile.delete();
+            }
+        });
+    }
+
+    private void finishOperation(int exitCode) {
+        mHandler.post(() -> {
+            appendLog("------------------------------------------------");
+            if (exitCode == 0) {
+                appendLog("Success! Operation completed.");
+                if (mBtnReboot != null) mBtnReboot.setEnabled(true);
+            } else {
+                appendLog("Failed! Exit Code: " + exitCode);
             }
         });
     }
@@ -193,6 +184,11 @@ public class ModuleFlashDialog extends BottomSheetDialog {
 
     private String detectInstallCommand(String filePath) {
         RootUtils root = RootUtils.getInstance();
+        String ksudPath = "/data/adb/ksu/bin/ksud";
+        if (root.fileExists(ksudPath)) {
+            return ksudPath + " module install \"" + filePath + "\"";
+        }
+
         if (!root.executeCommand("which ksud").isEmpty()) {
             return "ksud module install \"" + filePath + "\"";
         }
@@ -209,8 +205,8 @@ public class ModuleFlashDialog extends BottomSheetDialog {
             InputStream in = getContext().getContentResolver().openInputStream(uri);
             if (in == null) return null;
 
-            File tempFile = new File(getContext().getCacheDir(), "flash_temp.zip");
-            FileOutputStream out = new FileOutputStream(tempFile);
+            File cacheFile = new File(getContext().getCacheDir(), "flash_temp.zip");
+            FileOutputStream out = new FileOutputStream(cacheFile);
             byte[] buffer = new byte[4096];
             int len;
             while ((len = in.read(buffer)) > 0) out.write(buffer, 0, len);
@@ -218,8 +214,12 @@ public class ModuleFlashDialog extends BottomSheetDialog {
             out.close();
 
             File finalFile = new File("/data/local/tmp/install_module.zip");
-            RootUtils.getInstance().executeCommand("cp \"" + tempFile.getAbsolutePath() + "\" \"" + finalFile.getAbsolutePath() + "\"");
-            tempFile.delete();
+            if (finalFile.exists()) finalFile.delete();
+
+            RootUtils.getInstance().executeCommand("cp \"" + cacheFile.getAbsolutePath() + "\" \"" + finalFile.getAbsolutePath() + "\"");
+            RootUtils.getInstance().executeCommand("chmod 644 \"" + finalFile.getAbsolutePath() + "\"");
+
+            cacheFile.delete();
 
             return finalFile;
         } catch (Exception e) {

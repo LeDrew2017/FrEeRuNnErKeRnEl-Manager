@@ -28,7 +28,9 @@ public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.ViewHo
 
     public void setTemplates(List<RootTemplate> list) {
         templates.clear();
-        templates.addAll(list);
+        if (list != null) {
+            templates.addAll(list);
+        }
         notifyDataSetChanged();
     }
 
@@ -43,14 +45,25 @@ public class TemplateAdapter extends RecyclerView.Adapter<TemplateAdapter.ViewHo
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         RootTemplate template = templates.get(position);
         holder.name.setText(template.getName());
-        holder.btnApply.setVisibility(View.GONE); 
-        
+
+        if (holder.btnApply != null) {
+            holder.btnApply.setVisibility(View.GONE);
+        }
+
         holder.btnEdit.setOnClickListener(v -> listener.onEdit(template));
-        holder.btnDelete.setOnClickListener(v -> listener.onDelete(template));
+        boolean isProtected = "Full Root".equals(template.getName());
+
+        if (holder.btnDelete != null) {
+            holder.btnDelete.setOnClickListener(v -> listener.onDelete(template));
+            holder.btnDelete.setEnabled(!isProtected);
+            holder.btnDelete.setAlpha(isProtected ? 0.5f : 1.0f);
+        }
     }
 
     @Override
-    public int getItemCount() { return templates.size(); }
+    public int getItemCount() {
+        return templates.size();
+    }
 
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView name;

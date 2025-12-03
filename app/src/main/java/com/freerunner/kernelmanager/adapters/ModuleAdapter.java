@@ -1,5 +1,7 @@
 package com.freerunner.kernelmanager.adapters;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -7,35 +9,27 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.DiffUtil;
+import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.freerunner.kernelmanager.R;
-import com.freerunner.kernelmanager.models.Module;
+import com.freerunner.kernelmanager.managers.ModuleManager.ModuleInfo;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 
-import java.util.ArrayList;
-import java.util.List;
+public class ModuleAdapter extends ListAdapter<ModuleInfo, ModuleAdapter.ModuleViewHolder> {
 
-public class ModuleAdapter extends RecyclerView.Adapter<ModuleAdapter.ModuleViewHolder> {
-
-    private final List<Module> mModuleList = new ArrayList<>();
     private final OnModuleInteractionListener mListener;
 
     public interface OnModuleInteractionListener {
-        void onToggle(Module module, boolean isEnabled);
-        void onUninstall(Module module);
-        void onRunScript(Module module);
-        void onOpenWebUI(Module module);
+        void onToggle(ModuleInfo module, boolean isEnabled);
+        void onUninstall(ModuleInfo module);
+        void onOpenWebUI(ModuleInfo module);
     }
 
     public ModuleAdapter(OnModuleInteractionListener listener) {
+        super(new DiffCallback());
         this.mListener = listener;
-    }
-
-    public void updateList(List<Module> modules) {
-        mModuleList.clear();
-        mModuleList.addAll(modules);
-        notifyDataSetChanged();
     }
 
     @NonNull
@@ -47,21 +41,15 @@ public class ModuleAdapter extends RecyclerView.Adapter<ModuleAdapter.ModuleView
 
     @Override
     public void onBindViewHolder(@NonNull ModuleViewHolder holder, int position) {
-        Module module = mModuleList.get(position);
-        holder.bind(module, mListener);
-    }
-
-    @Override
-    public int getItemCount() {
-        return mModuleList.size();
+        holder.bind(getItem(position), mListener);
     }
 
     static class ModuleViewHolder extends RecyclerView.ViewHolder {
         private final TextView mName;
         private final TextView mVersion;
         private final TextView mDescription;
+        private final TextView mStatus;
         private final SwitchMaterial mSwitch;
-        private final ImageButton mBtnScript;
         private final ImageButton mBtnWeb;
         private final ImageButton mBtnDelete;
 
@@ -71,29 +59,41 @@ public class ModuleAdapter extends RecyclerView.Adapter<ModuleAdapter.ModuleView
             mVersion = itemView.findViewById(R.id.text_module_version);
             mDescription = itemView.findViewById(R.id.text_module_description);
             mSwitch = itemView.findViewById(R.id.switch_module_toggle);
-            mBtnScript = itemView.findViewById(R.id.btn_module_script);
             mBtnWeb = itemView.findViewById(R.id.btn_module_web);
             mBtnDelete = itemView.findViewById(R.id.btn_module_delete);
+
+            mStatus = itemView.findViewById(R.id.text_module_author);
         }
 
-        void bind(Module module, OnModuleInteractionListener listener) {
-            mName.setText(module.getName());
-            mVersion.setText(module.getVersion());
-            mDescription.setText(module.getDescription());
+        void bind(ModuleInfo module, OnModuleInteractionListener listener) {
+            mName.setText(module.name);
+            mVersion.setText(module.version);
+            mDescription.setText(module.description);
+
+            if (module.toBeRemoved) {
+                mStatus.setText(module.author + " (Remove Pending)");
+                mStatus.setTextColor(Color.RED);
+                itemView.setAlpha(0.5f);
+                mBtnDelete.setImageResource(android.R.drawable.ic_menu_revert);
+            } else if (module.toBeUpdated) {
+                mStatus.setText(module.author + " (Update Pending)");
+                mStatus.setTextColor(Color.parseColor("#FF9800"));
+                itemView.setAlpha(1.0f);
+                mBtnDelete.setImageResource(android.R.drawable.ic_menu_delete);
+            } else {
+                mStatus.setText(module.author);
+                mStatus.setTextColor(mName.getTextColors());
+                itemView.setAlpha(module.enabled ? 1.0f : 0.6f);
+                mBtnDelete.setImageResource(android.R.drawable.ic_menu_delete);
+            }
+
             mSwitch.setOnCheckedChangeListener(null);
-            mSwitch.setChecked(module.isEnabled());
+            mSwitch.setChecked(module.enabled);
             mSwitch.setOnCheckedChangeListener((v, isChecked) -> {
                 if (v.isPressed()) listener.onToggle(module, isChecked);
             });
 
-            if (module.hasActionScript()) {
-                mBtnScript.setVisibility(View.VISIBLE);
-                mBtnScript.setOnClickListener(v -> listener.onRunScript(module));
-            } else {
-                mBtnScript.setVisibility(View.GONE);
-            }
-
-            if (module.hasWebUI()) {
+            if (module.webUiUrl != null) {
                 mBtnWeb.setVisibility(View.VISIBLE);
                 mBtnWeb.setOnClickListener(v -> listener.onOpenWebUI(module));
             } else {
@@ -101,6 +101,21 @@ public class ModuleAdapter extends RecyclerView.Adapter<ModuleAdapter.ModuleView
             }
 
             mBtnDelete.setOnClickListener(v -> listener.onUninstall(module));
+        }
+    }
+
+    private static class DiffCallback extends DiffUtil.ItemCallback<ModuleInfo> {
+        @Override
+        public boolean areItemsTheSame(@NonNull ModuleInfo oldItem, @NonNull ModuleInfo newItem) {
+            return oldItem.id.equals(newItem.id);
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull ModuleInfo oldItem, @NonNull ModuleInfo newItem) {
+            return oldItem.enabled == newItem.enabled &&
+                   oldItem.toBeRemoved == newItem.toBeRemoved &&
+                   oldItem.toBeUpdated == newItem.toBeUpdated &&
+                   oldItem.version.equals(newItem.version);
         }
     }
 }

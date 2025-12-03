@@ -1,4 +1,4 @@
 /home/jay/Android/Sdk/cmake/3.22.1/bin/ninja \
   -C \
-  /home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a \
+  /home/jay/Desktop/FreeRunnerKernelManager/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a \
   kernelsu

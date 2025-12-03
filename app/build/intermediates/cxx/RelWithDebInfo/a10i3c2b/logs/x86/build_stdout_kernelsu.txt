@@ -1,5 +1,34 @@
-ninja: Entering directory `/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/x86'
-[1/4] Building CXX object CMakeFiles/kernelsu.dir/legacy.cc.o
-[2/4] Building CXX object CMakeFiles/kernelsu.dir/ksu.cc.o
-[3/4] Building CXX object CMakeFiles/kernelsu.dir/jni.cc.o
-[4/4] Linking CXX shared library /home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/build/intermediates/cxx/RelWithDebInfo/a10i3c2b/obj/x86/libkernelsu.so
+ninja: Entering directory `/home/jay/Desktop/FreeRunnerKernelManager/app/.cxx/RelWithDebInfo/a10i3c2b/x86'
+[1/4] Building CXX object CMakeFiles/kernelsu.dir/jni.cc.o
+FAILED: CMakeFiles/kernelsu.dir/jni.cc.o 
+/home/jay/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++ --target=i686-none-linux-android26 --sysroot=/home/jay/Android/Sdk/ndk/27.0.12077973/toolchains/llvm/prebuilt/linux-x86_64/sysroot -Dkernelsu_EXPORTS  -g -DANDROID -fdata-sections -ffunction-sections -funwind-tables -fstack-protector-strong -no-canonical-prefixes -D_FORTIFY_SOURCE=2 -Wformat -Werror=format-security   -O2 -g -DNDEBUG -fPIC -MD -MT CMakeFiles/kernelsu.dir/jni.cc.o -MF CMakeFiles/kernelsu.dir/jni.cc.o.d -o CMakeFiles/kernelsu.dir/jni.cc.o -c /home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:99:16: error: use of undeclared identifier 'get_manager_uid'
+   99 |         return (jint) get_manager_uid();
+      |                       ^
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:103:45: error: use of undeclared identifier 'get_hook_mode'
+  103 |         return GetEnvironment()->NewStringUTF(env, get_hook_mode());
+      |                                                    ^
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:107:45: error: use of undeclared identifier 'get_version_tag'; did you mean 'get_version'?
+  107 |         return GetEnvironment()->NewStringUTF(env, get_version_tag());
+      |                                                    ^~~~~~~~~~~~~~~
+      |                                                    get_version
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/ksu.h:13:10: note: 'get_version' declared here
+   13 | uint32_t get_version();
+      |          ^
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:107:45: error: cannot initialize a parameter of type 'const char *' with an rvalue of type 'uint32_t' (aka 'unsigned int')
+  107 |         return GetEnvironment()->NewStringUTF(env, get_version_tag());
+      |                                                    ^~~~~~~~~~~~~~~~~
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:137:9: error: use of undeclared identifier 'is_zygisk_enabled'; did you mean 'is_su_enabled'?
+  137 |         return is_zygisk_enabled();
+      |                ^~~~~~~~~~~~~~~~~
+      |                is_su_enabled
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/ksu.h:192:6: note: 'is_su_enabled' declared here
+  192 | bool is_su_enabled();
+      |      ^
+/home/jay/Desktop/FreeRunnerKernelManager/app/src/main/cpp/jni.cc:422:1: error: extraneous closing brace ('}')
+  422 | }
+      | ^
+6 errors generated.
+[2/4] Building CXX object CMakeFiles/kernelsu.dir/legacy.cc.o
+[3/4] Building CXX object CMakeFiles/kernelsu.dir/ksu.cc.o
+ninja: build stopped: subcommand failed.

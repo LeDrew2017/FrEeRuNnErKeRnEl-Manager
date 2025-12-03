@@ -1,1 +1,0 @@
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/src/main/cpp/CMakeLists.txt

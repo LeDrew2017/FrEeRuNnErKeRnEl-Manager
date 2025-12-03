@@ -14,6 +14,7 @@ import com.freerunner.kernelmanager.adapters.TemplateAdapter;
 import com.freerunner.kernelmanager.models.RootTemplate;
 import com.freerunner.kernelmanager.utils.PreferencesManager;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import java.util.ArrayList;
 import java.util.List;
 
 public class TemplateListFragment extends Fragment implements TemplateAdapter.OnTemplateActionListener {
@@ -35,8 +36,9 @@ public class TemplateListFragment extends Fragment implements TemplateAdapter.On
 
         recyclerView = view.findViewById(R.id.recycler_modules);
         FloatingActionButton fab = view.findViewById(R.id.fab_add_module);
-        
-        view.findViewById(R.id.toolbar_modules).setVisibility(View.GONE); 
+
+        View toolbar = view.findViewById(R.id.toolbar_modules);
+        if (toolbar != null) toolbar.setVisibility(View.GONE);
 
         adapter = new TemplateAdapter(this);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -53,10 +55,36 @@ public class TemplateListFragment extends Fragment implements TemplateAdapter.On
 
     private void loadTemplates() {
         List<RootTemplate> templates = prefsManager.loadRootTemplates();
+        if (templates == null || templates.isEmpty()) {
+            createDefaultTemplates();
+            templates = prefsManager.loadRootTemplates();
+        }
+
         adapter.setTemplates(templates);
         if (getView() != null) {
-            getView().findViewById(R.id.text_no_modules).setVisibility(templates.isEmpty() ? View.VISIBLE : View.GONE);
+            View emptyView = getView().findViewById(R.id.text_no_modules);
+            if (emptyView != null) {
+                emptyView.setVisibility(templates.isEmpty() ? View.VISIBLE : View.GONE);
+            }
         }
+    }
+
+    private void createDefaultTemplates() {
+        List<RootTemplate> defaults = new ArrayList<>();
+        RootTemplate full = new RootTemplate("Full Root");
+        full.uid = 0;
+        full.gid = 0;
+        full.context = "u:r:su:s0";
+        full.capabilities = new ArrayList<>();
+        defaults.add(full);
+
+        RootTemplate shell = new RootTemplate("Limited Shell");
+        shell.uid = 2000;
+        shell.gid = 2000;
+        shell.context = "u:r:shell:s0";
+        defaults.add(shell);
+
+        prefsManager.saveRootTemplates(defaults);
     }
 
     @Override
@@ -67,20 +95,25 @@ public class TemplateListFragment extends Fragment implements TemplateAdapter.On
     @Override
     public void onDelete(RootTemplate template) {
         List<RootTemplate> list = prefsManager.loadRootTemplates();
-        list.removeIf(t -> t.getName().equals(template.getName()));
-        prefsManager.saveRootTemplates(list);
-        loadTemplates();
+        if (list != null) {
+            boolean removed = list.removeIf(t -> t.getName().equals(template.getName()));
+            if (removed) {
+                prefsManager.saveRootTemplates(list);
+                loadTemplates();
+            }
+        }
     }
 
     private void openEditor(String templateName) {
         TemplateEditorFragment fragment = new TemplateEditorFragment();
+        Bundle args = new Bundle();
         if (templateName != null) {
-            Bundle args = new Bundle();
             args.putString("template_name", templateName);
-            fragment.setArguments(args);
         }
+        fragment.setArguments(args);
+
         if (getActivity() != null) {
-            requireActivity().getSupportFragmentManager().beginTransaction()
+            getActivity().getSupportFragmentManager().beginTransaction()
                     .replace(R.id.fragment_container, fragment)
                     .addToBackStack(null)
                     .commit();

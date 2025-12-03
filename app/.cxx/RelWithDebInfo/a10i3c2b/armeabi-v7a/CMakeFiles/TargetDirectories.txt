@@ -1,3 +1,0 @@
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a/CMakeFiles/kernelsu.dir
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a/CMakeFiles/edit_cache.dir
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/RelWithDebInfo/a10i3c2b/armeabi-v7a/CMakeFiles/rebuild_cache.dir

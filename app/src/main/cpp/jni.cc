@@ -8,68 +8,6 @@
 #include <linux/capability.h>
 #include <pwd.h>
 
-NativeBridge(becomeManager, jboolean, jstring pkg) {
-	if (pkg == NULL) return false;
-
-	if (is_manager()) {
-		return true;
-	}
-
-	const char* cpkg = GetEnvironment()->GetStringUTFChars(env, pkg, nullptr);
-
-	int result = 0;
-	int rtn = prctl(0xDEADBEEF, 1, cpkg, 0, &result);
-
-	GetEnvironment()->ReleaseStringUTFChars(env, pkg, cpkg);
-
-	return is_manager();
-}
-
-NativeBridgeNP(getVersion, jint) {
-	uint32_t version = get_version();
-	if (version > 0) {
-		return (jint)version;
-	}
-	return legacy_get_info().version;
-}
-
-NativeBridgeNP(getFullVersion, jstring) {
-	char buff[255] = { 0 };
-	get_full_version((char *) &buff);
-	return GetEnvironment()->NewStringUTF(env, buff);
-}
-
-NativeBridgeNP(getAllowList, jintArray) {
-	struct ksu_get_allow_list_cmd cmd = {};
-	bool result = get_allow_list(&cmd);
-
-	if (result) {
-		jsize array_size = (jsize)cmd.count;
-		if (array_size < 0 || (unsigned int)array_size != cmd.count) {
-			return GetEnvironment()->NewIntArray(env, 0);
-		}
-
-		jintArray array = GetEnvironment()->NewIntArray(env, array_size);
-		GetEnvironment()->SetIntArrayRegion(env, array, 0, array_size, (const jint *)(cmd.uids));
-
-		return array;
-	}
-
-	return GetEnvironment()->NewIntArray(env, 0);
-}
-
-NativeBridgeNP(isSafeMode, jboolean) {
-	return is_safe_mode();
-}
-
-NativeBridgeNP(isLkmMode, jboolean) {
-	return is_lkm_mode();
-}
-
-NativeBridgeNP(isManager, jboolean) {
-	return is_manager();
-}
-
 static void fillIntArray(JNIEnv *env, jobject list, int *data, int count) {
 	jclass cls = GetEnvironment()->GetObjectClass(env, list);
 	jmethodID add = GetEnvironment()->GetMethodID(env, cls, "add", "(Ljava/lang/Object;)Z");
@@ -106,7 +44,6 @@ static uint64_t capListToBits(JNIEnv *env, jobject list) {
 			result |= (1ULL << data);
 		}
 	}
-
 	return result;
 }
 
@@ -127,6 +64,89 @@ static void fillArrayWithList(JNIEnv *env, jobject list, int *data, int count) {
 	}
 }
 
+NativeBridge(becomeManager, jboolean, jstring pkg) {
+	if (pkg == NULL) return false;
+
+	if (is_manager()) {
+		return true;
+	}
+
+	const char* cpkg = GetEnvironment()->GetStringUTFChars(env, pkg, nullptr);
+
+	int result = 0;
+	prctl(0xDEADBEEF, 1, cpkg, 0, &result);
+
+	GetEnvironment()->ReleaseStringUTFChars(env, pkg, cpkg);
+
+	return is_manager();
+}
+
+NativeBridgeNP(getVersion, jint) {
+	uint32_t version = get_version();
+	if (version > 0) {
+		return (jint)version;
+	}
+	return legacy_get_info().version;
+}
+
+NativeBridgeNP(getFullVersion, jstring) {
+	char buff[255] = { 0 };
+	get_full_version((char *) &buff);
+	return GetEnvironment()->NewStringUTF(env, buff);
+}
+
+NativeBridgeNP(getManagerUid, jint) {
+	return (jint) get_manager_uid();
+}
+
+NativeBridgeNP(getHookMode, jstring) {
+	return GetEnvironment()->NewStringUTF(env, get_hook_mode());
+}
+
+NativeBridgeNP(getVersionTag, jstring) {
+	return GetEnvironment()->NewStringUTF(env, get_version_tag());
+}
+
+NativeBridgeNP(getAllowList, jintArray) {
+	struct ksu_get_allow_list_cmd cmd = {};
+	bool result = get_allow_list(&cmd);
+
+	if (result) {
+		jsize array_size = (jsize)cmd.count;
+		if (array_size < 0 || (unsigned int)array_size != cmd.count) {
+			return GetEnvironment()->NewIntArray(env, 0);
+		}
+
+		jintArray array = GetEnvironment()->NewIntArray(env, array_size);
+		GetEnvironment()->SetIntArrayRegion(env, array, 0, array_size, (const jint *)(cmd.uids));
+		return array;
+	}
+
+	return GetEnvironment()->NewIntArray(env, 0);
+}
+
+NativeBridgeNP(isSafeMode, jboolean) {
+	return is_safe_mode();
+}
+
+NativeBridgeNP(isLkmMode, jboolean) {
+	return is_lkm_mode();
+}
+
+NativeBridgeNP(isZygiskEnabled, jboolean) {
+	return is_zygisk_enabled();
+}
+
+NativeBridgeNP(isKPMEnabled, jboolean) {
+	return is_KPM_enable();
+}
+
+NativeBridgeNP(getHookType, jstring) {
+	char hook_type[32] = { 0 };
+	get_hook_type((char *) &hook_type);
+	return GetEnvironment()->NewStringUTF(env, hook_type);
+}
+
 NativeBridge(getAppProfile, jobject, jstring pkg, jint uid) {
 	if (GetEnvironment()->GetStringLength(env, pkg) > KSU_MAX_PACKAGE_NAME) {
 		return NULL;
@@ -139,7 +159,6 @@ NativeBridge(getAppProfile, jobject, jstring pkg, jint uid) {
 
 	struct app_profile profile = { 0 };
 	profile.version = KSU_APP_PROFILE_VER;
-
 	strcpy(profile.key, key);
 	profile.current_uid = uid;
 
@@ -171,13 +190,11 @@ NativeBridge(getAppProfile, jobject, jstring pkg, jint uid) {
 	if (useDefaultProfile) {
 		GetEnvironment()->SetBooleanField(env, obj, allowSuField, false);
 		GetEnvironment()->SetBooleanField(env, obj, nonRootUseDefaultField, true);
-
 		return obj;
 	}
 
-	bool allowSu = profile.allow_su;
-
-	if (allowSu) {
+	if (profile.allow_su) {
+		GetEnvironment()->SetBooleanField(env, obj, allowSuField, true);
 		GetEnvironment()->SetBooleanField(env, obj, rootUseDefaultField, (jboolean) profile.rp_config.use_default);
 		if (strlen(profile.rp_config.template_name) > 0) {
 			GetEnvironment()->SetObjectField(env, obj, rootTemplateField,
@@ -189,9 +206,7 @@ NativeBridge(getAppProfile, jobject, jstring pkg, jint uid) {
 
 		jobject groupList = GetEnvironment()->GetObjectField(env, obj, groupsField);
 		int groupCount = profile.rp_config.profile.groups_count;
-		if (groupCount > KSU_MAX_GROUPS) {
-			groupCount = KSU_MAX_GROUPS;
-		}
+		if (groupCount > KSU_MAX_GROUPS) groupCount = KSU_MAX_GROUPS;
 		fillIntArray(env, groupList, profile.rp_config.profile.groups, groupCount);
 
 		jobject capList = GetEnvironment()->GetObjectField(env, obj, capabilitiesField);
@@ -204,8 +219,8 @@ NativeBridge(getAppProfile, jobject, jstring pkg, jint uid) {
 		GetEnvironment()->SetObjectField(env, obj, domainField,
 										 GetEnvironment()->NewStringUTF(env, profile.rp_config.profile.selinux_domain));
 		GetEnvironment()->SetIntField(env, obj, namespacesField, profile.rp_config.profile.namespaces);
-		GetEnvironment()->SetBooleanField(env, obj, allowSuField, profile.allow_su);
 	} else {
+		GetEnvironment()->SetBooleanField(env, obj, allowSuField, false);
 		GetEnvironment()->SetBooleanField(env, obj, nonRootUseDefaultField, profile.nrp_config.use_default);
 		GetEnvironment()->SetBooleanField(env, obj, umountModulesField, profile.nrp_config.profile.umount_modules);
 	}
@@ -234,12 +249,8 @@ NativeBridge(setAppProfile, jboolean, jobject profile) {
 	jfieldID umountModulesField = GetEnvironment()->GetFieldID(env, cls, "umountModules", "Z");
 
 	jobject key = GetEnvironment()->GetObjectField(env, profile, keyField);
-	if (!key) {
-		return false;
-	}
-	if (GetEnvironment()->GetStringLength(env, (jstring) key) > KSU_MAX_PACKAGE_NAME) {
-		return false;
-	}
+	if (!key) return false;
+	if (GetEnvironment()->GetStringLength(env, (jstring) key) > KSU_MAX_PACKAGE_NAME) return false;
 
 	const char* cpkg = GetEnvironment()->GetStringUTFChars(env, (jstring) key, nullptr);
 	char p_key[KSU_MAX_PACKAGE_NAME] = { 0 };
@@ -247,18 +258,11 @@ NativeBridge(setAppProfile, jboolean, jobject profile) {
 	GetEnvironment()->ReleaseStringUTFChars(env, (jstring) key, cpkg);
 
 	jint currentUid = GetEnvironment()->GetIntField(env, profile, currentUidField);
-
-	jint uid = GetEnvironment()->GetIntField(env, profile, uidField);
-	jint gid = GetEnvironment()->GetIntField(env, profile, gidField);
-	jobject groups = GetEnvironment()->GetObjectField(env, profile, groupsField);
-	jobject capabilities = GetEnvironment()->GetObjectField(env, profile, capabilitiesField);
-	jobject domain = GetEnvironment()->GetObjectField(env, profile, domainField);
 	jboolean allowSu = GetEnvironment()->GetBooleanField(env, profile, allowSuField);
 	jboolean umountModules = GetEnvironment()->GetBooleanField(env, profile, umountModulesField);
 
 	struct app_profile p = { 0 };
 	p.version = KSU_APP_PROFILE_VER;
-
 	strcpy(p.key, p_key);
 	p.allow_su = allowSu;
 	p.current_uid = currentUid;
@@ -268,24 +272,26 @@ NativeBridge(setAppProfile, jboolean, jobject profile) {
 		jobject templateName = GetEnvironment()->GetObjectField(env, profile, rootTemplateField);
 		if (templateName) {
 			const char* ctemplateName = GetEnvironment()->GetStringUTFChars(env, (jstring) templateName, nullptr);
-			strcpy(p.rp_config.template_name, ctemplateName);
+			strncpy(p.rp_config.template_name, ctemplateName, sizeof(p.rp_config.template_name) - 1);
 			GetEnvironment()->ReleaseStringUTFChars(env, (jstring) templateName, ctemplateName);
 		}
 
-		p.rp_config.profile.uid = uid;
-		p.rp_config.profile.gid = gid;
+		p.rp_config.profile.uid = GetEnvironment()->GetIntField(env, profile, uidField);
+		p.rp_config.profile.gid = GetEnvironment()->GetIntField(env, profile, gidField);
 
+		jobject groups = GetEnvironment()->GetObjectField(env, profile, groupsField);
 		int groups_count = getListSize(env, groups);
-		if (groups_count > KSU_MAX_GROUPS) {
-			return false;
-		}
+		if (groups_count > KSU_MAX_GROUPS) return false;
+
 		p.rp_config.profile.groups_count = groups_count;
 		fillArrayWithList(env, groups, p.rp_config.profile.groups, groups_count);
 
+		jobject capabilities = GetEnvironment()->GetObjectField(env, profile, capabilitiesField);
 		p.rp_config.profile.capabilities.effective = capListToBits(env, capabilities);
 
+		jobject domain = GetEnvironment()->GetObjectField(env, profile, domainField);
 		const char* cdomain = GetEnvironment()->GetStringUTFChars(env, (jstring) domain, nullptr);
-		strcpy(p.rp_config.profile.selinux_domain, cdomain);
+		strncpy(p.rp_config.profile.selinux_domain, cdomain, sizeof(p.rp_config.profile.selinux_domain) - 1);
 		GetEnvironment()->ReleaseStringUTFChars(env, (jstring) domain, cdomain);
 
 		p.rp_config.profile.namespaces = GetEnvironment()->GetIntField(env, profile, namespacesField);
@@ -341,57 +347,33 @@ NativeBridge(getUserName, jstring, jint uid) {
 	return NULL;
 }
 
-NativeBridgeNP(isKPMEnabled, jboolean) {
-	return is_KPM_enable();
-}
-
-NativeBridgeNP(getHookType, jstring) {
-	char hook_type[32] = { 0 };
-	get_hook_type((char *) &hook_type);
-	return GetEnvironment()->NewStringUTF(env, hook_type);
-}
-
 NativeBridge(setDynamicManager, jboolean, jint size, jstring hash) {
-	if (!hash) {
-		return false;
-	}
-
+	if (!hash) return false;
 	const char* chash = GetEnvironment()->GetStringUTFChars(env, hash, nullptr);
 	bool result = set_dynamic_manager((unsigned int)size, chash);
 	GetEnvironment()->ReleaseStringUTFChars(env, hash, chash);
-
 	return result;
 }
 
 NativeBridgeNP(getDynamicManager, jobject) {
 	struct dynamic_manager_user_config config;
-	bool result = get_dynamic_manager(&config);
-
-	if (!result) {
-		return NULL;
-	}
+	if (!get_dynamic_manager(&config)) return NULL;
 
 	jobject obj = CREATE_JAVA_OBJECT("com/freerunner/kernelmanager/utils/Natives$DynamicManagerConfig");
 	jclass cls = GetEnvironment()->FindClass(env, "com/freerunner/kernelmanager/utils/Natives$DynamicManagerConfig");
 
 	SET_INT_FIELD(obj, cls, size, (jint)config.size);
 	SET_STRING_FIELD(obj, cls, hash, config.hash);
-
 	return obj;
 }
 
 NativeBridgeNP(clearDynamicManager, jboolean) {
-	bool result = clear_dynamic_manager();
-	return result;
+	return clear_dynamic_manager();
 }
 
 NativeBridgeNP(getManagersList, jobject) {
 	struct manager_list_info managerListInfo;
-	bool result = get_managers_list(&managerListInfo);
-
-	if (!result) {
-		return NULL;
-	}
+	if (!get_managers_list(&managerListInfo)) return NULL;
 
 	jobject obj = CREATE_JAVA_OBJECT("com/freerunner/kernelmanager/utils/Natives$ManagersList");
 	jclass managerListCls = GetEnvironment()->FindClass(env, "com/freerunner/kernelmanager/utils/Natives$ManagersList");
@@ -399,7 +381,6 @@ NativeBridgeNP(getManagersList, jobject) {
 	SET_INT_FIELD(obj, managerListCls, count, (jint)managerListInfo.count);
 
 	jobject managersList = CREATE_ARRAYLIST();
-
 	for (int i = 0; i < managerListInfo.count; i++) {
 		jobject managerInfo = CREATE_JAVA_OBJECT_WITH_PARAMS(
 			"com/freerunner/kernelmanager/utils/Natives$ManagerInfo",
@@ -411,20 +392,15 @@ NativeBridgeNP(getManagersList, jobject) {
 	}
 
 	SET_OBJECT_FIELD(obj, managerListCls, managers, managersList);
-
 	return obj;
 }
 
 NativeBridge(verifyModuleSignature, jboolean, jstring modulePath) {
 	#if defined(__aarch64__) || defined(_M_ARM64) || defined(__arm__) || defined(_M_ARM)
-	if (!modulePath) {
-		return false;
-	}
-
+	if (!modulePath) return false;
 	const char* cModulePath = GetEnvironment()->GetStringUTFChars(env, modulePath, nullptr);
 	bool result = verify_module_signature(cModulePath);
 	GetEnvironment()->ReleaseStringUTFChars(env, modulePath, cModulePath);
-
 	return result;
 	#else
 	return false;
@@ -441,4 +417,6 @@ NativeBridge(setUidScannerEnabled, jboolean, jboolean enabled) {
 
 NativeBridgeNP(clearUidScannerEnvironment, jboolean) {
 	return clear_uid_scanner_environment();
+}
+
 }

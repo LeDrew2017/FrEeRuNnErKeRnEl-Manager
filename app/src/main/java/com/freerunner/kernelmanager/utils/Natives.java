@@ -4,6 +4,7 @@ import androidx.annotation.Keep;
 import java.util.ArrayList;
 import java.util.List;
 
+@Keep
 public class Natives {
     static {
         System.loadLibrary("kernelsu");
@@ -28,10 +29,16 @@ public class Natives {
     public static native int[] getAllowList();
     public static native boolean isSafeMode();
     public static native boolean isLkmMode();
-    public static native boolean uidShouldUmount(int uid);
+
     public static native boolean isZygiskEnabled();
+    public static native boolean isKPMEnabled();
+    public static native String getHookType();
+    public static native boolean verifyModuleSignature(String path);
+    public static native boolean uidShouldUmount(int uid);
+
     public static native Profile getAppProfile(String key, int uid);
     public static native boolean setAppProfile(Profile profile);
+
     public static native boolean isSuEnabled();
     public static native boolean setSuEnabled(boolean enabled);
     public static native boolean isKernelUmountEnabled();
@@ -40,17 +47,16 @@ public class Natives {
     public static native boolean setEnhancedSecurityEnabled(boolean enabled);
     public static native boolean isSuLogEnabled();
     public static native boolean setSuLogEnabled(boolean enabled);
+
     public static native String getUserName(int uid);
-    public static native boolean isKPMEnabled();
-    public static native String getHookType();
+    public static native boolean isUidScannerEnabled();
+    public static native boolean setUidScannerEnabled(boolean enabled);
+    public static native boolean clearUidScannerEnvironment();
+
     public static native boolean setDynamicManager(int size, String hash);
     public static native DynamicManagerConfig getDynamicManager();
     public static native boolean clearDynamicManager();
     public static native ManagersList getManagersList();
-    public static native boolean verifyModuleSignature(String path);
-    public static native boolean isUidScannerEnabled();
-    public static native boolean setUidScannerEnabled(boolean enabled);
-    public static native boolean clearUidScannerEnvironment();
 
     @Keep
     public static class Profile {
@@ -69,7 +75,6 @@ public class Natives {
 
         public boolean nonRootUseDefault = true;
         public boolean umountModules = true;
-
         public Profile() {
             this.name = "";
         }

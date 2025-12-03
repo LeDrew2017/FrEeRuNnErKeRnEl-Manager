@@ -1,37 +1,32 @@
 package com.freerunner.kernelmanager.fragments;
 
-import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ProgressBar;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.freerunner.kernelmanager.R;
 import com.freerunner.kernelmanager.adapters.RootAppAdapter;
+import com.freerunner.kernelmanager.managers.RootAccessManager;
 import com.freerunner.kernelmanager.models.AppItem;
-import com.freerunner.kernelmanager.utils.KsuProfileManager;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import com.freerunner.kernelmanager.viewmodels.RootViewModel;
 
 public class RootAppListFragment extends Fragment implements RootAppAdapter.OnAppClickListener {
 
     private RecyclerView recyclerView;
     private ProgressBar progressBar;
     private RootAppAdapter adapter;
-    private ExecutorService executor;
-    private final Handler mainHandler = new Handler(Looper.getMainLooper());
+    private RootViewModel viewModel;
 
     @Nullable
     @Override
@@ -42,7 +37,6 @@ public class RootAppListFragment extends Fragment implements RootAppAdapter.OnAp
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        executor = Executors.newSingleThreadExecutor();
 
         recyclerView = view.findViewById(R.id.recycler_root_apps);
         progressBar = view.findViewById(R.id.progress_root_loading);
@@ -50,47 +44,19 @@ public class RootAppListFragment extends Fragment implements RootAppAdapter.OnAp
         adapter = new RootAppAdapter(this);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
         recyclerView.setAdapter(adapter);
-    }
 
-    @Override
-    public void onResume() {
-        super.onResume();
-        loadApps();
-    }
+        viewModel = new ViewModelProvider(this).get(RootViewModel.class);
 
-    private void loadApps() {
-        progressBar.setVisibility(View.VISIBLE);
-        recyclerView.setVisibility(View.GONE);
-
-        executor.submit(() -> {
-            if (getContext() == null) return;
-
-            PackageManager pm = getContext().getPackageManager();
-            Set<String> rootedPackages = KsuProfileManager.getRootedPackages(pm);
-            List<ApplicationInfo> installedApps = pm.getInstalledApplications(PackageManager.GET_META_DATA);
-            List<AppItem> appItems = new ArrayList<>();
-            for (ApplicationInfo info : installedApps) {
-                if ((info.flags & ApplicationInfo.FLAG_SYSTEM) == 0 || (info.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) != 0) {
-                    boolean isRooted = rootedPackages.contains(info.packageName);
-                    appItems.add(new AppItem(
-                            info.loadLabel(pm).toString(),
-                            info.packageName,
-                            info.loadIcon(pm),
-                            isRooted
-                    ));
-                }
-            }
-
-            Collections.sort(appItems, (a, b) -> a.getName().compareToIgnoreCase(b.getName()));
-
-            mainHandler.post(() -> {
-                if (isAdded()) {
-                    adapter.setApps(appItems);
-                    progressBar.setVisibility(View.GONE);
-                    recyclerView.setVisibility(View.VISIBLE);
-                }
-            });
+        viewModel.appList.observe(getViewLifecycleOwner(), apps -> {
+            adapter.setApps(apps);
         });
+
+        viewModel.isLoading.observe(getViewLifecycleOwner(), isLoading -> {
+            progressBar.setVisibility(isLoading ? View.VISIBLE : View.GONE);
+            recyclerView.setVisibility(isLoading ? View.GONE : View.VISIBLE);
+        });
+
+        viewModel.loadApps();
     }
 
     @Override
@@ -99,6 +65,14 @@ public class RootAppListFragment extends Fragment implements RootAppAdapter.OnAp
         Bundle args = new Bundle();
         args.putString("package_name", app.getPackageName());
         args.putString("app_name", app.getName());
+        try {
+            int uid = requireContext().getPackageManager().getPackageInfo(app.getPackageName(), 0).applicationInfo.uid;
+            args.putInt("uid", uid);
+        } catch (PackageManager.NameNotFoundException e) {
+            e.printStackTrace();
+            return;
+        }
+
         fragment.setArguments(args);
 
         if (getActivity() != null) {
@@ -109,9 +83,16 @@ public class RootAppListFragment extends Fragment implements RootAppAdapter.OnAp
         }
     }
 
-    @Override
-    public void onDestroyView() {
-        super.onDestroyView();
-        if (executor != null) executor.shutdown();
+    public void onRootToggled(AppItem app, boolean isChecked) {
+         try {
+            int uid = requireContext().getPackageManager().getPackageInfo(app.getPackageName(), 0).applicationInfo.uid;
+            boolean success = RootAccessManager.getInstance().toggleRoot(app.getPackageName(), uid, isChecked);
+            if (!success) {
+                Toast.makeText(getContext(), "Failed to update root status", Toast.LENGTH_SHORT).show();
+                // Revert UI if necessary
+            }
+        } catch (Exception e) {
+            Toast.makeText(getContext(), "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+        }
     }
 }

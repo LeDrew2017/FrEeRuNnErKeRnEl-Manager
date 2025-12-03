@@ -1,8 +1,8 @@
 package com.freerunner.kernelmanager.utils;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.SharedPreferences;
+import com.topjohnwu.superuser.Shell;
 import java.io.File;
 import java.util.HashSet;
 import java.util.Set;
@@ -32,6 +32,7 @@ public class SuSFSManager {
 
     private static final String DEFAULT_UNAME = "default";
     private static final String DEFAULT_BUILD_TIME = "default";
+
     private static final String MODULE_ID = "susfs_manager";
     private static final String MODULE_PATH = "/data/adb/modules/" + MODULE_ID;
 
@@ -149,20 +150,8 @@ public class SuSFSManager {
 
     public void addKstatConfig(String configLine) {
         addToSet(KEY_KSTAT_CONFIGS, configLine);
-        String[] parts = configLine.split("\\|");
-        if (parts.length > 0) {
-            String path = parts[0];
-            executeAndPersist("update_sus_kstat '" + path + "'");
-        } else {
-             if (isAutoStartEnabled()) executor.submit(this::createMagiskModule);
-        }
+        if (isAutoStartEnabled()) executor.submit(this::createMagiskModule);
     }
-
-    public void removeSusPath(String path) { removeFromSet(KEY_SUS_PATHS, path); }
-    public void removeSusLoopPath(String path) { removeFromSet(KEY_SUS_LOOP_PATHS, path); }
-    public void removeSusMap(String path) { removeFromSet(KEY_SUS_MAPS, path); }
-    public void removeKstatPath(String path) { removeFromSet(KEY_ADD_KSTAT_PATHS, path); }
-    public void removeKstatConfig(String config) { removeFromSet(KEY_KSTAT_CONFIGS, config); }
 
     public void clearSet(String key) {
         prefs.edit().remove(key).apply();
@@ -184,7 +173,7 @@ public class SuSFSManager {
 
     private void executeAndPersist(String command) {
         executor.submit(() -> {
-            String bin = KsuSystem.getSuSFSBinary(context);
+            String bin = getSusfsBinPath();
             if (bin != null) {
                 RootUtils.getInstance().executeCommand(bin + " " + command);
             }
@@ -192,14 +181,21 @@ public class SuSFSManager {
         });
     }
 
+    private String getSusfsBinPath() {
+        if (new File("/data/adb/ksu/bin/ksu_susfs").exists()) return "/data/adb/ksu/bin/ksu_susfs";
+        if (new File("/data/adb/modules/susfs/ksu_susfs").exists()) return "/data/adb/modules/susfs/ksu_susfs";
+        return KsuSystem.getSuSFSBinary(context);
+    }
+
     private void createMagiskModule() {
         RootUtils root = RootUtils.getInstance();
-        String binPath = KsuSystem.getSuSFSBinary(context);
-        if (binPath == null) return;
+        String binPath = getSusfsBinPath();
+
+        if (binPath == null) binPath = "/data/adb/ksu/bin/ksu_susfs";
 
         root.executeCommand("mkdir -p " + MODULE_PATH);
 
-        String moduleProp = "id=" + MODULE_ID + "\nname=SuSFS Manager Config\nversion=v2.0\nversionCode=2000\nauthor=FreeRunner\ndescription=Full SuSFS Configuration (Generated)\n";
+        String moduleProp = "id=" + MODULE_ID + "\nname=SuSFS Manager Config\nversion=v2.0\nversionCode=2000\nauthor=FreeRunner\ndescription=Generated SuSFS Configuration\n";
         root.executeWriteCommand(MODULE_PATH + "/module.prop", moduleProp);
 
         StringBuilder script = new StringBuilder();
@@ -213,7 +209,7 @@ public class SuSFSManager {
 
         String uname = getUname();
         String time = getBuildTime();
-        if (!uname.equals(DEFAULT_UNAME)) {
+        if (!DEFAULT_UNAME.equals(uname)) {
             script.append("\"$SUSFS_BIN\" set_uname '").append(uname).append("' '").append(time).append("'\n");
         }
 
@@ -232,11 +228,7 @@ public class SuSFSManager {
             if (parts.length >= 1) {
                 script.append("\"$SUSFS_BIN\" add_sus_kstat_statically");
                 for (String part : parts) {
-                    if (!part.equals("default")) {
-                         script.append(" '").append(part).append("'");
-                    } else {
-                         script.append(" ''");
-                    }
+                    script.append(" '").append(part.equals("default") ? "" : part).append("'");
                 }
                 script.append("\n");
                 script.append("\"$SUSFS_BIN\" update_sus_kstat '").append(parts[0]).append("'\n");
@@ -244,18 +236,17 @@ public class SuSFSManager {
         }
 
         if (isHideBLEnabled()) {
-             script.append("\nresetprop -n ro.boot.verifiedbootstate green\n");
+             script.append("\n# Hide Bootloader Props\n");
+             script.append("resetprop -n ro.boot.verifiedbootstate green\n");
              script.append("resetprop -n ro.boot.flash.locked 1\n");
              script.append("resetprop -n ro.boot.vbmeta.device_state locked\n");
              script.append("resetprop -n ro.secure 1\n");
              script.append("resetprop -n ro.debuggable 0\n");
-             script.append("resetprop -n ro.boot.warranty_bit 0\n");
-             script.append("resetprop -n ro.warranty_bit 0\n");
         }
 
         if (isCleanupResidueEnabled()) {
-             script.append("\nrm -rf /data/local/tmp/.*\n");
-             script.append("rm -rf /data/local/tmp/*\n");
+             script.append("\n# Cleanup Residue\n");
+             script.append("rm -rf /data/local/tmp/.*\n");
         }
 
         root.executeWriteCommand(MODULE_PATH + "/service.sh", script.toString());

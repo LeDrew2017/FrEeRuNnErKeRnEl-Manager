@@ -1,2 +1,0 @@
-#- File Locator -
-listingFile=../../../../../../../FreeRunnerKernelManager/app/release/output-metadata.json

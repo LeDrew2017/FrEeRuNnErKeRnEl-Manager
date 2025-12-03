@@ -1,3 +1,0 @@
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/Debug/66f2p4b3/x86/CMakeFiles/kernelsu.dir
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/Debug/66f2p4b3/x86/CMakeFiles/edit_cache.dir
-/home/jay/Desktop/FreeRunnerKernelManager_bak_newest/app/.cxx/Debug/66f2p4b3/x86/CMakeFiles/rebuild_cache.dir

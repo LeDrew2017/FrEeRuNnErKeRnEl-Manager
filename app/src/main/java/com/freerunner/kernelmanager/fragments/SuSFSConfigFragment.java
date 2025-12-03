@@ -11,15 +11,18 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
+
 import com.freerunner.kernelmanager.R;
 import com.freerunner.kernelmanager.utils.KsuSystem;
 import com.freerunner.kernelmanager.utils.SuSFSManager;
 import com.google.android.material.switchmaterial.SwitchMaterial;
 import com.google.android.material.textfield.TextInputEditText;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -49,9 +52,11 @@ public class SuSFSConfigFragment extends Fragment {
         if (!KsuSystem.isSusfsSupported(requireContext())) {
             new AlertDialog.Builder(requireContext())
                 .setTitle("Not Supported")
-                .setMessage("SuSFS is not detected or supported on this kernel.")
+                .setMessage("SuSFS is not detected or supported on this kernel/device.")
                 .setPositiveButton("Close", (d, w) -> {
-                    if (getActivity() != null) getParentFragmentManager().popBackStack();
+                    if (getActivity() != null) {
+                        getParentFragmentManager().popBackStack();
+                    }
                 })
                 .setCancelable(false)
                 .show();
@@ -117,26 +122,26 @@ public class SuSFSConfigFragment extends Fragment {
 
         btnApplySpoof.setOnClickListener(v -> {
              manager.setUname(inputUname.getText().toString(), inputBuildTime.getText().toString());
-             Toast.makeText(getContext(), "Spoofing Applied", Toast.LENGTH_SHORT).show();
+             Toast.makeText(getContext(), "Spoof settings applied", Toast.LENGTH_SHORT).show();
         });
 
         btnApplyPaths.setOnClickListener(v -> {
              manager.setAndroidDataPath(inputAndroidData.getText().toString());
              manager.setSdcardPath(inputSdcard.getText().toString());
-             Toast.makeText(getContext(), "Paths Applied", Toast.LENGTH_SHORT).show();
+             Toast.makeText(getContext(), "Path settings applied", Toast.LENGTH_SHORT).show();
         });
 
-        setupListButton(btnAddPath, "Hide Path", "Enter path to hide", manager::addSusPath);
-        setupListButton(btnAddLoop, "Hide Loop", "Enter loop path to hide", manager::addSusLoopPath);
-        setupListButton(btnAddMap, "Hide Map", "Enter memory map path", manager::addSusMap);
-        setupListButton(btnAddKstat, "Spoof Kstat Path", "Enter path to spoof kstat", manager::addKstatPath);
+        setupListButton(btnAddPath, "Hide Path", "Enter absolute path", manager::addSusPath);
+        setupListButton(btnAddLoop, "Hide Loop", "Enter loop path", manager::addSusLoopPath);
+        setupListButton(btnAddMap, "Hide Map", "Enter memory map", manager::addSusMap);
+        setupListButton(btnAddKstat, "Spoof Kstat", "Enter path to spoof", manager::addKstatPath);
 
         btnAddKstatConfig.setOnClickListener(v -> showKstatConfigDialog());
 
         btnClearAll.setOnClickListener(v -> {
             new AlertDialog.Builder(requireContext())
                 .setTitle("Clear All?")
-                .setMessage("This will remove ALL hidden paths, maps, and configs.")
+                .setMessage("Remove all custom hidden paths and configurations?")
                 .setPositiveButton("Clear", (d, w) -> {
                     manager.clearSet("sus_paths");
                     manager.clearSet("sus_loop_paths");
@@ -144,7 +149,7 @@ public class SuSFSConfigFragment extends Fragment {
                     manager.clearSet("kstat_configs");
                     manager.clearSet("add_kstat_paths");
                     updatePathListDisplay();
-                    Toast.makeText(getContext(), "All Lists Cleared", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), "Configuration Cleared", Toast.LENGTH_SHORT).show();
                 })
                 .setNegativeButton("Cancel", null)
                 .show();
@@ -162,6 +167,9 @@ public class SuSFSConfigFragment extends Fragment {
         btn.setOnClickListener(v -> {
             EditText input = new EditText(getContext());
             input.setHint(hint);
+            int pad = (int)(16 * getResources().getDisplayMetrics().density);
+            input.setPadding(pad, pad, pad, pad);
+
             new AlertDialog.Builder(requireContext())
                 .setTitle(title)
                 .setView(input)
@@ -170,7 +178,6 @@ public class SuSFSConfigFragment extends Fragment {
                     if (!val.isEmpty()) {
                         action.accept(val);
                         updatePathListDisplay();
-                        Toast.makeText(getContext(), "Added: " + val, Toast.LENGTH_SHORT).show();
                     }
                 })
                 .setNegativeButton("Cancel", null)
@@ -181,11 +188,12 @@ public class SuSFSConfigFragment extends Fragment {
     private void showKstatConfigDialog() {
         LinearLayout layout = new LinearLayout(getContext());
         layout.setOrientation(LinearLayout.VERTICAL);
-        layout.setPadding(50, 40, 50, 40);
+        int pad = (int)(20 * getResources().getDisplayMetrics().density);
+        layout.setPadding(pad, pad/2, pad, pad/2);
 
-        EditText path = new EditText(getContext()); path.setHint("Path");
-        EditText ino = new EditText(getContext()); ino.setHint("Ino (default)");
-        EditText size = new EditText(getContext()); size.setHint("Size (default)");
+        EditText path = new EditText(getContext()); path.setHint("Path (e.g. /system/bin/su)");
+        EditText ino = new EditText(getContext()); ino.setHint("Inode (Optional)");
+        EditText size = new EditText(getContext()); size.setHint("Size (Optional)");
 
         layout.addView(path);
         layout.addView(ino);
@@ -205,7 +213,7 @@ public class SuSFSConfigFragment extends Fragment {
                 String config = p + "|" + i + "|default|default|" + s + "|default|default|default|default|default|default|default|default";
                 manager.addKstatConfig(config);
                 updatePathListDisplay();
-                Toast.makeText(getContext(), "Kstat Config Added", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), "Config Added", Toast.LENGTH_SHORT).show();
             })
             .setNegativeButton("Cancel", null)
             .show();
@@ -215,15 +223,23 @@ public class SuSFSConfigFragment extends Fragment {
         if (textPathList == null) return;
 
         Set<String> paths = manager.getSusPaths();
-        if (paths.isEmpty()) {
-            textPathList.setText("No custom hidden paths.");
-            return;
-        }
+        Set<String> loops = manager.getSusLoopPaths();
+        Set<String> kstats = manager.getKstatConfigs();
 
         StringBuilder sb = new StringBuilder();
-        for (String path : paths) {
-            sb.append("• ").append(path).append("\n");
+        if (paths.isEmpty() && loops.isEmpty() && kstats.isEmpty()) {
+            sb.append("No custom paths configured.");
+        } else {
+            if (!paths.isEmpty()) sb.append("--- Paths ---\n");
+            for (String p : paths) sb.append("• ").append(p).append("\n");
+
+            if (!loops.isEmpty()) sb.append("\n--- Loops ---\n");
+            for (String l : loops) sb.append("• ").append(l).append("\n");
+
+            if (!kstats.isEmpty()) sb.append("\n--- Kstat ---\n");
+            for (String k : kstats) sb.append("• ").append(k.split("\\|")[0]).append("\n");
         }
+
         textPathList.setText(sb.toString().trim());
     }
 
