@@ -39,7 +39,15 @@
                     android:id="@+id/text_module_version"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="v1.0.0 by Author"
+                    android:text="v1.0.0"
+                    android:textSize="12sp"
+                    android:alpha="0.7" />
+
+                <TextView
+                    android:id="@+id/text_module_author"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="by Author"
                     android:textSize="12sp"
                     android:alpha="0.7" />
                 </LinearLayout>

@@ -1,204 +1,203 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="?android:attr/colorBackground">
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
 
         <com.google.android.material.appbar.MaterialToolbar
             android:id="@+id/toolbar_app_profile"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:title="@string/app_profile_title"
-            app:navigationIcon="@drawable/ic_arrow_back" />
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
+            app:navigationIcon="@drawable/ic_arrow_back"
+            android:visibility="gone"/> <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="24dp">
+                android:padding="16dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
-                    android:gravity="center_vertical"
-                    android:layout_marginBottom="32dp">
-
-                    <ImageView
-                        android:id="@+id/image_profile_icon"
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
-                        android:contentDescription="@null"
-                        android:layout_marginEnd="16dp"/>
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/text_profile_name"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="20sp"
-                            android:textStyle="bold"
-                            android:textColor="?android:attr/textColorPrimary"/>
-
-                        <TextView
-                            android:id="@+id/text_profile_pkg"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textSize="14sp"
-                            android:alpha="0.7"
-                            android:textColor="?android:attr/textColorPrimary"/>
-                        </LinearLayout>
+                        android:layout_weight="1"
+                        android:text="Allow Root Access"
+                        android:textSize="18sp"
+                        android:textStyle="bold"/>
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/switch_allow_root"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
                     </LinearLayout>
 
                     <LinearLayout
+                        android:id="@+id/container_root_settings"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="horizontal"
-                        android:gravity="center_vertical"
-                        android:layout_marginBottom="24dp">
-
-                        <ImageView
-                            android:layout_width="24dp"
-                            android:layout_height="24dp"
-                            android:src="@android:drawable/ic_lock_lock"
-                            app:tint="?android:attr/textColorPrimary"
-                            android:layout_marginEnd="16dp"
-                            android:contentDescription="@null"/>
-
-                        <TextView
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:text="@string/superuser_toggle"
-                            android:textSize="16sp"
-                            android:textColor="?android:attr/textColorPrimary"/>
-
-                        <com.google.android.material.switchmaterial.SwitchMaterial
-                            android:id="@+id/switch_profile_superuser"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"/>
-                        </LinearLayout>
+                        android:orientation="vertical"
+                        android:visibility="visible">
 
                         <LinearLayout
-                            android:id="@+id/layout_profile_selector"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:visibility="gone"
-                            android:layout_marginBottom="32dp">
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:layout_marginTop="12dp">
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="Use Default Profile"/>
+                            <com.google.android.material.switchmaterial.SwitchMaterial
+                                android:id="@+id/switch_root_use_default"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"/>
+                            </LinearLayout>
 
                             <LinearLayout
+                                android:id="@+id/container_root_custom"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:orientation="horizontal"
-                                android:gravity="center_vertical"
-                                android:layout_marginBottom="16dp">
+                                android:orientation="vertical">
 
-                                <ImageView
-                                    android:layout_width="24dp"
-                                    android:layout_height="24dp"
-                                    android:src="@android:drawable/ic_menu_my_calendar"
-                                    app:tint="?android:attr/textColorPrimary"
-                                    android:layout_marginEnd="16dp"
-                                    android:contentDescription="@null"/>
-
-                                <LinearLayout
+                                <com.google.android.material.textfield.TextInputLayout
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
-                                    android:orientation="vertical">
-
-                                    <TextView
-                                        android:layout_width="wrap_content"
+                                    android:hint="UID">
+                                    <com.google.android.material.textfield.TextInputEditText
+                                        android:id="@+id/input_uid"
+                                        android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:text="@string/app_profile_title"
-                                        android:textSize="16sp"
-                                        android:textColor="?android:attr/textColorPrimary"/>
+                                        android:inputType="number"/>
+                                    </com.google.android.material.textfield.TextInputLayout>
 
-                                    <TextView
-                                        android:id="@+id/text_profile_status"
-                                        android:layout_width="wrap_content"
+                                    <com.google.android.material.textfield.TextInputLayout
+                                        android:layout_width="match_parent"
                                         android:layout_height="wrap_content"
-                                        android:text="@string/profile_status_default"
-                                        android:textSize="14sp"
-                                        android:alpha="0.7"
-                                        android:textColor="?android:attr/textColorPrimary"/>
-                                    </LinearLayout>
-                                </LinearLayout>
+                                        android:hint="GID">
+                                        <com.google.android.material.textfield.TextInputEditText
+                                            android:id="@+id/input_gid"
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:inputType="number"/>
+                                        </com.google.android.material.textfield.TextInputLayout>
 
-                                <com.google.android.material.button.MaterialButtonToggleGroup
-                                    android:id="@+id/toggle_group_profile"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:layout_gravity="center_horizontal"
-                                    app:singleSelection="true"
-                                    app:selectionRequired="true">
+                                        <com.google.android.material.textfield.TextInputLayout
+                                            android:layout_width="match_parent"
+                                            android:layout_height="wrap_content"
+                                            android:hint="Groups (comma separated)">
+                                            <com.google.android.material.textfield.TextInputEditText
+                                                android:id="@+id/input_groups"
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"/>
+                                            </com.google.android.material.textfield.TextInputLayout>
 
-                                    <Button
-                                        android:id="@+id/btn_profile_default"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/profile_status_default"
-                                        style="?attr/materialButtonOutlinedStyle"/>
+                                            <com.google.android.material.textfield.TextInputLayout
+                                                android:layout_width="match_parent"
+                                                android:layout_height="wrap_content"
+                                                android:hint="Capabilities">
+                                                <com.google.android.material.textfield.TextInputEditText
+                                                    android:id="@+id/input_capabilities"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"/>
+                                                </com.google.android.material.textfield.TextInputLayout>
 
-                                    <Button
-                                        android:id="@+id/btn_profile_custom"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"
-                                        android:text="@string/profile_status_custom"
-                                        style="?attr/materialButtonOutlinedStyle"/>
+                                                <com.google.android.material.textfield.TextInputLayout
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:hint="SELinux Context">
+                                                    <com.google.android.material.textfield.TextInputEditText
+                                                        android:id="@+id/input_context"
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"/>
+                                                    </com.google.android.material.textfield.TextInputLayout>
 
-                                    </com.google.android.material.button.MaterialButtonToggleGroup>
+                                                    <com.google.android.material.textfield.TextInputLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:hint="Namespace Mode">
+                                                        <com.google.android.material.textfield.TextInputEditText
+                                                            android:id="@+id/input_namespace"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:inputType="number"/>
+                                                        </com.google.android.material.textfield.TextInputLayout>
+                                                    </LinearLayout>
+                                                </LinearLayout>
 
-                                </LinearLayout>
+                                                <LinearLayout
+                                                    android:id="@+id/container_non_root_settings"
+                                                    android:layout_width="match_parent"
+                                                    android:layout_height="wrap_content"
+                                                    android:orientation="vertical"
+                                                    android:visibility="gone">
 
-                                <TextView
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:text="@string/umount_modules_title"
-                                    android:textSize="16sp"
-                                    android:textStyle="bold"
-                                    android:textColor="?android:attr/textColorPrimary"
-                                    android:layout_marginBottom="8dp"/>
+                                                    <LinearLayout
+                                                        android:layout_width="match_parent"
+                                                        android:layout_height="wrap_content"
+                                                        android:orientation="horizontal"
+                                                        android:gravity="center_vertical">
+                                                        <TextView
+                                                            android:layout_width="0dp"
+                                                            android:layout_height="wrap_content"
+                                                            android:layout_weight="1"
+                                                            android:text="Use Default Non-Root Profile"/>
+                                                        <com.google.android.material.switchmaterial.SwitchMaterial
+                                                            android:id="@+id/switch_non_root_use_default"
+                                                            android:layout_width="wrap_content"
+                                                            android:layout_height="wrap_content"/>
+                                                        </LinearLayout>
 
-                                <LinearLayout
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal"
-                                    android:gravity="top">
+                                                        <LinearLayout
+                                                            android:id="@+id/container_non_root_custom"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:orientation="vertical">
+                                                            <LinearLayout
+                                                                android:layout_width="match_parent"
+                                                                android:layout_height="wrap_content"
+                                                                android:orientation="horizontal"
+                                                                android:gravity="center_vertical">
+                                                                <TextView
+                                                                    android:layout_width="0dp"
+                                                                    android:layout_height="wrap_content"
+                                                                    android:layout_weight="1"
+                                                                    android:text="Unmount Modules"/>
+                                                                <com.google.android.material.switchmaterial.SwitchMaterial
+                                                                    android:id="@+id/switch_umount_modules"
+                                                                    android:layout_width="wrap_content"
+                                                                    android:layout_height="wrap_content"/>
+                                                                </LinearLayout>
+                                                            </LinearLayout>
 
-                                    <TextView
-                                        android:layout_width="0dp"
-                                        android:layout_height="wrap_content"
-                                        android:layout_weight="1"
-                                        android:text="@string/umount_modules_desc"
-                                        android:textSize="14sp"
-                                        android:alpha="0.7"
-                                        android:layout_marginEnd="16dp"
-                                        android:textColor="?android:attr/textColorPrimary"/>
+                                                        </LinearLayout>
 
-                                    <com.google.android.material.switchmaterial.SwitchMaterial
-                                        android:id="@+id/switch_profile_umount"
-                                        android:layout_width="wrap_content"
-                                        android:layout_height="wrap_content"/>
-                                    </LinearLayout>
+                                                        <Button
+                                                            android:id="@+id/btn_save"
+                                                            android:layout_width="match_parent"
+                                                            android:layout_height="wrap_content"
+                                                            android:text="Save Profile"
+                                                            android:layout_marginTop="16dp"/>
 
-                                </LinearLayout>
-                            </ScrollView>
-                        </LinearLayout>
-                    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+                                                        </LinearLayout>
+                                                    </com.google.android.material.card.MaterialCardView>
+                                                </LinearLayout>
+                                            </androidx.core.widget.NestedScrollView>

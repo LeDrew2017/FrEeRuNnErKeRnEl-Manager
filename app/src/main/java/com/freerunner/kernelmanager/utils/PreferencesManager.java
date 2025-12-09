@@ -82,6 +82,10 @@ public class PreferencesManager {
         return mSharedPreferences.getBoolean(KEY_APPLY_ON_BOOT, false);
     }
 
+    public boolean isBootServiceEnabled() {
+        return isApplyOnBootEnabled();
+    }
+
     public void saveCurrentSettingsAsBootProfile(SystemProfile profile) {
         String profileJson = mGson.toJson(profile);
         mSharedPreferences.edit().putString(KEY_BOOT_PROFILE, profileJson).apply();

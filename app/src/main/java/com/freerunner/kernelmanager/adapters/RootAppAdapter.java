@@ -1,6 +1,7 @@
 package com.freerunner.kernelmanager.adapters;
 
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -59,12 +60,17 @@ public class RootAppAdapter extends RecyclerView.Adapter<RootAppAdapter.ViewHold
             binding.appIcon.setImageDrawable(app.getIcon());
 
             binding.rootSwitch.setOnCheckedChangeListener(null);
-            binding.rootSwitch.setChecked(app.isRooted());
+            binding.rootSwitch.setChecked(app.isRootGranted());
+
+            binding.labelRoot.setVisibility(app.isRootGranted() ? View.VISIBLE : View.GONE);
+            binding.labelUmount.setVisibility(!app.isRootGranted() && app.isUnmount() ? View.VISIBLE : View.GONE);
+            binding.labelCustom.setVisibility(app.hasCustomProfile() ? View.VISIBLE : View.GONE);
+            binding.labelDefault.setVisibility(!app.isRootGranted() && !app.isUnmount() && !app.hasCustomProfile() ? View.VISIBLE : View.GONE);
 
             binding.getRoot().setOnClickListener(v -> listener.onItemClick(app));
 
             binding.rootSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                app.setRooted(isChecked);
+                app.setRootGranted(isChecked);
                 listener.onRootToggled(app, isChecked);
             });
         }

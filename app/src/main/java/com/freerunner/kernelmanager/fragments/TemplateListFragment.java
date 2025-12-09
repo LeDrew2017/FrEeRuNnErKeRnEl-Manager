@@ -61,16 +61,11 @@ public class TemplateListFragment extends Fragment implements TemplateAdapter.On
         }
 
         adapter.setTemplates(templates);
-        if (getView() != null) {
-            View emptyView = getView().findViewById(R.id.text_no_modules);
-            if (emptyView != null) {
-                emptyView.setVisibility(templates.isEmpty() ? View.VISIBLE : View.GONE);
-            }
-        }
     }
 
     private void createDefaultTemplates() {
         List<RootTemplate> defaults = new ArrayList<>();
+
         RootTemplate full = new RootTemplate("Full Root");
         full.uid = 0;
         full.gid = 0;
@@ -82,6 +77,7 @@ public class TemplateListFragment extends Fragment implements TemplateAdapter.On
         shell.uid = 2000;
         shell.gid = 2000;
         shell.context = "u:r:shell:s0";
+        shell.capabilities = new ArrayList<>();
         defaults.add(shell);
 
         prefsManager.saveRootTemplates(defaults);

@@ -2,8 +2,11 @@ package com.freerunner.kernelmanager.utils;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import com.topjohnwu.superuser.Shell;
+import android.util.Log;
 import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
@@ -11,6 +14,7 @@ import java.util.concurrent.Executors;
 
 public class SuSFSManager {
 
+    private static final String TAG = "SuSFSManager";
     private static final String PREFS_NAME = "susfs_config";
 
     private static final String KEY_UNAME = "uname_value";
@@ -36,15 +40,29 @@ public class SuSFSManager {
     private static final String MODULE_ID = "susfs_manager";
     private static final String MODULE_PATH = "/data/adb/modules/" + MODULE_ID;
 
+    private static final String KSUD_PATH = "/data/adb/ksu/bin/ksud";
+    private static final String BINARY_DIR = "/data/adb/ksu/bin/";
+
+    private static final String BINARY_NAME_SUKISU = "ksu_susfs";
+    private static final String PATH_SUKISU = BINARY_DIR + BINARY_NAME_SUKISU;
+
+    private static final String BINARY_NAME_NEXT = "susfsd";
+    private static final String PATH_NEXT = BINARY_DIR + BINARY_NAME_NEXT;
+
     private static volatile SuSFSManager INSTANCE;
     private final SharedPreferences prefs;
     private final ExecutorService executor;
     private final Context context;
+    private boolean isSupported = false;
+    private String mSuSFSVersion = "";
+
+    private String mWorkingBinaryPath = null;
 
     private SuSFSManager(Context context) {
         this.context = context.getApplicationContext();
         this.prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
         this.executor = Executors.newSingleThreadExecutor();
+        executor.submit(this::checkAndInitializeSupport);
     }
 
     public static SuSFSManager getInstance(Context context) {
@@ -56,6 +74,108 @@ public class SuSFSManager {
             }
         }
         return INSTANCE;
+    }
+
+    private void checkAndInitializeSupport() {
+        RootUtils root = RootUtils.getInstance();
+        if (root.fileExists(PATH_SUKISU)) {
+            String ver = root.executeCommand(PATH_SUKISU + " version");
+            if (isValidVersion(ver)) {
+                isSupported = true;
+                mSuSFSVersion = ver.trim();
+                mWorkingBinaryPath = PATH_SUKISU;
+                Log.i(TAG, "Detected SuSFS via ksu_susfs: " + mSuSFSVersion);
+                return;
+            }
+        }
+
+        if (root.fileExists(PATH_NEXT)) {
+            String ver = root.executeCommand(PATH_NEXT + " version");
+            if (isValidVersion(ver)) {
+                isSupported = true;
+                mSuSFSVersion = ver.trim();
+                mWorkingBinaryPath = PATH_NEXT;
+                Log.i(TAG, "Detected SuSFS via susfsd: " + mSuSFSVersion);
+                return;
+            }
+        }
+
+        String ksudVersion = root.executeCommand(KSUD_PATH + " susfs version");
+        if (isValidVersion(ksudVersion)) {
+            isSupported = true;
+            mSuSFSVersion = ksudVersion.trim();
+            Log.i(TAG, "Detected SuSFS via ksud: " + mSuSFSVersion);
+        }
+
+        if (!isSupported) {
+            String uname = root.executeCommand("uname -r").toLowerCase();
+            if (uname.contains("susfs") || uname.contains("ksu")) {
+                Log.i(TAG, "Detected SuSFS via kernel string, injecting tools...");
+                installBinaryFromAssets();
+                if (root.fileExists(PATH_SUKISU)) {
+                     String ver = root.executeCommand(PATH_SUKISU + " version");
+                     if (isValidVersion(ver)) {
+                         isSupported = true;
+                         mSuSFSVersion = ver.trim();
+                         mWorkingBinaryPath = PATH_SUKISU;
+                     }
+                }
+            }
+        } else if (mWorkingBinaryPath == null) {
+            installBinaryFromAssets();
+            if (root.fileExists(PATH_SUKISU)) {
+                mWorkingBinaryPath = PATH_SUKISU;
+            }
+        }
+    }
+
+    private boolean isValidVersion(String output) {
+        return output != null && !output.isEmpty() && !output.contains("not found") && !output.contains("usage:");
+    }
+
+    public boolean isSusfsSupported() {
+        return isSupported;
+    }
+
+    public String getSuSFSVersion() {
+        return mSuSFSVersion;
+    }
+
+    private void installBinaryFromAssets() {
+        RootUtils root = RootUtils.getInstance();
+
+        root.executeCommand("mkdir -p " + BINARY_DIR);
+
+        File cacheFile = new File(context.getCacheDir(), BINARY_NAME_SUKISU);
+        try (InputStream in = context.getAssets().open(BINARY_NAME_SUKISU);
+             FileOutputStream out = new FileOutputStream(cacheFile)) {
+
+            byte[] buffer = new byte[4096];
+            int read;
+            while ((read = in.read(buffer)) != -1) {
+                out.write(buffer, 0, read);
+            }
+            out.flush();
+
+            root.executeCommand("cp " + cacheFile.getAbsolutePath() + " " + PATH_SUKISU);
+            root.executeCommand("chmod 755 " + PATH_SUKISU);
+            root.executeCommand("chown 0:0 " + PATH_SUKISU);
+
+        } catch (IOException e) {
+            Log.e(TAG, "Failed to extract SuSFS binary", e);
+        } finally {
+            if (cacheFile.exists()) cacheFile.delete();
+        }
+    }
+
+    private String getSusfsBinPath() {
+        if (mWorkingBinaryPath != null) return mWorkingBinaryPath;
+
+        RootUtils root = RootUtils.getInstance();
+        if (root.fileExists(PATH_SUKISU)) return PATH_SUKISU;
+        if (root.fileExists(PATH_NEXT)) return PATH_NEXT;
+
+        return null;
     }
 
     public boolean isAutoStartEnabled() { return prefs.getBoolean(KEY_AUTO_START, false); }
@@ -164,13 +284,6 @@ public class SuSFSManager {
         prefs.edit().putStringSet(key, set).apply();
     }
 
-    private void removeFromSet(String key, String value) {
-        Set<String> set = new HashSet<>(prefs.getStringSet(key, new HashSet<>()));
-        set.remove(value);
-        prefs.edit().putStringSet(key, set).apply();
-        if (isAutoStartEnabled()) executor.submit(this::createMagiskModule);
-    }
-
     private void executeAndPersist(String command) {
         executor.submit(() -> {
             String bin = getSusfsBinPath();
@@ -181,17 +294,11 @@ public class SuSFSManager {
         });
     }
 
-    private String getSusfsBinPath() {
-        if (new File("/data/adb/ksu/bin/ksu_susfs").exists()) return "/data/adb/ksu/bin/ksu_susfs";
-        if (new File("/data/adb/modules/susfs/ksu_susfs").exists()) return "/data/adb/modules/susfs/ksu_susfs";
-        return KsuSystem.getSuSFSBinary(context);
-    }
-
     private void createMagiskModule() {
         RootUtils root = RootUtils.getInstance();
         String binPath = getSusfsBinPath();
 
-        if (binPath == null) binPath = "/data/adb/ksu/bin/ksu_susfs";
+        if (binPath == null) return;
 
         root.executeCommand("mkdir -p " + MODULE_PATH);
 

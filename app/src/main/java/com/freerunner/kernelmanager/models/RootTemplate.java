@@ -4,13 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RootTemplate {
-    private String name;
-    private int uid;
-    private int gid;
-    private List<Integer> groups;
-    private List<Integer> capabilities;
-    private String context;
-    private int namespace;
+    public String name;
+    public int uid;
+    public int gid;
+    public List<Integer> groups;
+    public List<Integer> capabilities;
+    public String context;
+    public int namespace;
+
+    public RootTemplate(String name) {
+        this.name = name;
+        this.uid = 0;
+        this.gid = 0;
+        this.groups = new ArrayList<>();
+        this.capabilities = new ArrayList<>();
+        this.context = "u:r:su:s0";
+        this.namespace = 0;
+    }
 
     public RootTemplate(String name, int uid, int gid, List<Integer> groups, List<Integer> capabilities, String context, int namespace) {
         this.name = name;

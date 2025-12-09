@@ -333,3 +333,25 @@ bool clear_uid_scanner_environment(void)
 bool verify_module_signature(const char* input) {
 	return true;
 }
+
+uint32_t get_manager_uid() {
+	struct ksu_get_manager_uid_cmd cmd = {};
+	if (ksuctl(KSU_IOCTL_GET_MANAGER_UID, &cmd) == 0) {
+		return cmd.uid;
+	}
+	return 0;
+}
+
+const char* get_hook_mode() {
+	static char mode[32];
+	get_hook_type(mode);
+	return mode;
+}
+
+const char* get_version_tag() {
+	return "KernelSU";
+}
+
+bool is_zygisk_enabled() {
+	return false;
+}

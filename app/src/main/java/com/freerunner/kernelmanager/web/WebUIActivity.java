@@ -31,6 +31,7 @@ public class WebUIActivity extends AppCompatActivity {
 
     public static final String EXTRA_MODULE_ID = "module_id";
     public static final String EXTRA_TITLE = "title";
+    public static final String EXTRA_MODULE_NAME = "module_name";
 
     private WebView webView;
     private KsuApi ksuApi;
@@ -71,6 +72,7 @@ public class WebUIActivity extends AppCompatActivity {
 
         String moduleId = getIntent().getStringExtra(EXTRA_MODULE_ID);
         String title = getIntent().getStringExtra(EXTRA_TITLE);
+        if (title == null) title = getIntent().getStringExtra(EXTRA_MODULE_NAME);
 
         if (title != null) setTitle(title);
         if (moduleId == null) {

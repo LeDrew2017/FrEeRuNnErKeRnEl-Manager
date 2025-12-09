@@ -21,7 +21,7 @@ public class KsuService extends RootService {
         return new KsuServiceStub();
     }
 
-    private static class KsuServiceStub extends IKsuInterface.Stub {
+    private class KsuServiceStub extends IKsuInterface.Stub {
         @Override
         public int getVersion() {
             return Natives.getVersion();
@@ -51,7 +51,7 @@ public class KsuService extends RootService {
         public Bundle getAppProfile(String packageName, int uid) {
             Natives.Profile profile = Natives.getAppProfile(packageName, uid);
             if (profile == null) return null;
-            
+
             Bundle bundle = new Bundle();
             bundle.putString("name", profile.name);
             bundle.putInt("currentUid", profile.currentUid);
@@ -66,14 +66,14 @@ public class KsuService extends RootService {
             bundle.putInt("namespace", profile.namespace);
             bundle.putBoolean("nonRootUseDefault", profile.nonRootUseDefault);
             bundle.putBoolean("umountModules", profile.umountModules);
-            
+
             return bundle;
         }
 
         @Override
         public boolean setAppProfile(Bundle profileBundle) {
             if (profileBundle == null) return false;
-            
+
             Natives.Profile profile = new Natives.Profile(profileBundle.getString("name"));
             profile.currentUid = profileBundle.getInt("currentUid");
             profile.allowSu = profileBundle.getBoolean("allowSu");

@@ -418,5 +418,3 @@ NativeBridge(setUidScannerEnabled, jboolean, jboolean enabled) {
 NativeBridgeNP(clearUidScannerEnvironment, jboolean) {
 	return clear_uid_scanner_environment();
 }
-
-}

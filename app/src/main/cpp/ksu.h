@@ -22,6 +22,11 @@ bool is_manager();
 
 void get_full_version(char* buff);
 
+uint32_t get_manager_uid();
+const char* get_hook_mode();
+const char* get_version_tag();
+bool is_zygisk_enabled();
+
 #define KSU_APP_PROFILE_VER 2
 #define KSU_MAX_PACKAGE_NAME 256
 #define KSU_MAX_GROUPS 32

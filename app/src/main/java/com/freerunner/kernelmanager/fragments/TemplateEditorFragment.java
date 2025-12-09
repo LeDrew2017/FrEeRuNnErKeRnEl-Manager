@@ -9,18 +9,15 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import com.freerunner.kernelmanager.R;
-import com.freerunner.kernelmanager.databinding.FragmentProfileEditorBinding;
+import com.freerunner.kernelmanager.databinding.FragmentTemplateEditorBinding;
 import com.freerunner.kernelmanager.models.RootTemplate;
 import com.freerunner.kernelmanager.utils.PreferencesManager;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class TemplateEditorFragment extends Fragment {
 
-    private FragmentProfileEditorBinding binding;
+    private FragmentTemplateEditorBinding binding;
     private PreferencesManager prefsManager;
     private RootTemplate currentTemplate;
     private boolean isEditing = false;
@@ -29,7 +26,7 @@ public class TemplateEditorFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        binding = FragmentProfileEditorBinding.inflate(inflater, container, false);
+        binding = FragmentTemplateEditorBinding.inflate(inflater, container, false);
         return binding.getRoot();
     }
 
@@ -47,6 +44,7 @@ public class TemplateEditorFragment extends Fragment {
         }
 
         setupListeners();
+        populateUi();
     }
 
     private void loadTemplate(String name) {
@@ -56,7 +54,6 @@ public class TemplateEditorFragment extends Fragment {
                 currentTemplate = t;
                 originalName = name;
                 isEditing = true;
-                populateUi();
                 return;
             }
         }
@@ -82,12 +79,13 @@ public class TemplateEditorFragment extends Fragment {
         if ("Full Root".equals(currentTemplate.getName()) || "Limited Shell".equals(currentTemplate.getName())) {
              binding.inputProfileName.setEnabled(false);
         }
+
+        binding.toolbarTemplateEditor.setTitle(isEditing ? "Edit Template" : "New Template");
     }
 
     private void setupListeners() {
         binding.buttonSaveProfile.setOnClickListener(v -> saveTemplate());
-        binding.toolbarProfileEditor.setNavigationOnClickListener(v -> getParentFragmentManager().popBackStack());
-        binding.toolbarProfileEditor.setTitle(isEditing ? "Edit Template" : "New Template");
+        binding.toolbarTemplateEditor.setNavigationOnClickListener(v -> getParentFragmentManager().popBackStack());
     }
 
     private void saveTemplate() {

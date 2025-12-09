@@ -41,9 +41,10 @@ android {
     }
 
     buildFeatures {
-        viewBinding true
+        viewBinding = true
         buildConfig = true
-        prefab true
+        prefab = true
+        aidl = true
     }
 
     externalNativeBuild {
@@ -62,6 +63,12 @@ android {
                 'META-INF/NOTICE.txt'
         ]
     }
+
+    sourceSets {
+        main {
+            aidl.srcDirs = ['src/main/java']
+        }
+    }
 }
 
 dependencies {
@@ -74,9 +81,11 @@ dependencies {
     implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
     implementation 'androidx.activity:activity-ktx:1.10.0'
     implementation 'androidx.fragment:fragment-ktx:1.8.5'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
 
     implementation 'com.github.topjohnwu.libsu:core:5.2.2'
     implementation 'com.github.topjohnwu.libsu:io:5.2.2'
+    implementation 'com.github.topjohnwu.libsu:service:5.2.2'
 
     implementation 'com.google.code.gson:gson:2.10.1'
     implementation 'com.guolindev.permissionx:permissionx:1.8.0'

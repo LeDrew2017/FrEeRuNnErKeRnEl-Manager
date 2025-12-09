@@ -26,14 +26,18 @@ public class RootProfileFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        setupViewPager();
-
         if (binding.toolbar != null) {
             binding.toolbar.setTitle("Superuser");
             binding.toolbar.setNavigationOnClickListener(v -> {
-                if (getActivity() != null) getActivity().onBackPressed();
+                if (getParentFragmentManager().getBackStackEntryCount() > 0) {
+                    getParentFragmentManager().popBackStack();
+                } else if (getActivity() != null) {
+                    getActivity().onBackPressed();
+                }
             });
         }
+
+        setupViewPager();
     }
 
     private void setupViewPager() {
@@ -48,8 +52,6 @@ public class RootProfileFragment extends Fragment {
                 case 1:
                     tab.setText("Templates");
                     break;
-                case 2:
-                    tab.setText("Settings");
             }
         }).attach();
     }
@@ -62,31 +64,15 @@ public class RootProfileFragment extends Fragment {
         @NonNull
         @Override
         public Fragment createFragment(int position) {
-            switch (position) {
-                case 0:
-                    return new RootAppListFragment();
-                case 1:
-                    return new TemplateListFragment();
-                default:
-                    // Optional: A settings fragment for global root configs (logging, safe mode)
-                    // Reusing generic settings or a dedicated sub-fragment
-                    return new RootSettingsFragment();
+            if (position == 1) {
+                return new TemplateListFragment();
             }
+            return new RootAppListFragment();
         }
 
         @Override
         public int getItemCount() {
             return 2;
-        }
-    }
-
-    // Placeholder if you haven't created RootSettingsFragment yet,
-    // to prevent compilation error if you switch itemCount to 3
-    public static class RootSettingsFragment extends Fragment {
-        @Nullable
-        @Override
-        public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-            return new View(getContext());
         }
     }
 

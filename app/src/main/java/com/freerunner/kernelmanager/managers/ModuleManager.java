@@ -43,7 +43,7 @@ public class ModuleManager {
                 }
             }
         }
-        
+
         Collections.sort(modules, (m1, m2) -> m1.name.compareToIgnoreCase(m2.name));
         return modules;
     }
@@ -57,12 +57,12 @@ public class ModuleManager {
 
         ModuleInfo info = new ModuleInfo();
         info.id = id;
-        info.path = new SuFile(MODULE_DIR, id).getAbsolutePath(); 
-        
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new SuFileInputStream(propFile)))) {
+        info.path = new SuFile(MODULE_DIR, id).getAbsolutePath();
+
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(SuFileInputStream.open(propFile)))) {
             Properties props = new Properties();
             props.load(reader);
-            
+
             info.name = props.getProperty("name", id);
             info.version = props.getProperty("version", "");
             info.versionCode = props.getProperty("versionCode", "");
@@ -84,7 +84,7 @@ public class ModuleManager {
 
         return info;
     }
-    
+
     private String getWebUiUrl(SuFile moduleDir) {
         SuFile webRoot = new SuFile(moduleDir, "webroot/index.html");
         if (webRoot.exists()) {
@@ -104,7 +104,7 @@ public class ModuleManager {
     public boolean markForRemoval(String moduleId, boolean remove) {
         SuFile moduleDir = new SuFile(MODULE_DIR, moduleId);
         SuFile removeFile = new SuFile(moduleDir, "remove");
-        
+
         if (remove) {
             return removeFile.createNewFile();
         } else {
@@ -125,7 +125,7 @@ public class ModuleManager {
         public String description;
         public String path;
         public String webUiUrl;
-        
+
         public boolean enabled;
         public boolean toBeRemoved;
         public boolean toBeUpdated;
